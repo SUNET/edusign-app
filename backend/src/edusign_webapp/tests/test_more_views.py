@@ -45,7 +45,7 @@ from decimal import Decimal
 import pytest
 import requests
 
-from edusign_webapp.config import parse_eid_whitelist, parse_log_level
+from edusign_webapp.config import parse_eid_affiliations, parse_eid_whitelist, parse_log_level
 from edusign_webapp.marshal import ResponseSchema
 from edusign_webapp.utils import add_attributes_to_session_bankid_freja
 
@@ -311,6 +311,19 @@ def test_parse_eid_whitelist_rejects_other_forms():
     for raw in ('sunet.se:500', 'sunet.se:500:250', 'AA::sunet.se', 'AA:ES-020-T:sunet.se:100'):
         with pytest.raises(ValueError):
             parse_eid_whitelist(raw)
+
+
+def test_parse_eid_affiliations():
+    parsed = parse_eid_affiliations('kth.se:faculty+staff, Umu.se : Employee , sunet.se:member,sunet.se:staff,')
+    assert parsed == {'kth.se': {'faculty', 'staff'}, 'umu.se': {'employee'}, 'sunet.se': {'member', 'staff'}}
+    assert parse_eid_affiliations('') == {}
+
+
+def test_parse_eid_affiliations_rejects_other_forms():
+    # no affiliations, empty parts, a scope without a dot, too many fields
+    for raw in ('kth.se', 'kth.se:', ':staff', 'kth:staff', 'kth.se:staff:x', 'kth.se:staff++'):
+        with pytest.raises(ValueError):
+            parse_eid_affiliations(raw)
 
 
 def test_parse_log_level():

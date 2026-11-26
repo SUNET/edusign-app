@@ -241,6 +241,38 @@ def parse_eid_whitelist(raw: str) -> dict:
 
 EID_WHITELIST = parse_eid_whitelist(RAW_EID_WHITELIST)
 
+# Members of an institution whitelisted for allowing eID in invitations
+# can be restricted to do so by eduPersonScopedAffiliation.
+# If the whitelisted institution is present in the EID_AFFILIATIONS
+# and the value(s) of the user's ePSA is not present in its entry,
+# they won't be allowed for eID invitations.
+# The format for the value of EID_AFFILIATIONS is a comma separated list
+# of entries of the form
+# <scope>:<affiliation>[+<affiliation>...], e.g. kth.se:faculty+staff.
+# All users of an institution absent from this list are allowed for
+# eID invitations
+RAW_EID_AFFILIATIONS = os.environ.get('EID_AFFILIATIONS', default='')
+
+
+def parse_eid_affiliations(raw: str) -> dict:
+    """
+    Parse EID_AFFILIATIONS into {scope: set of affiliations}, lowercased.
+    """
+    affiliations: dict = {}
+    for raw_entry in raw.split(','):
+        entry = raw_entry.strip()
+        if not entry:
+            continue
+        parts = [part.strip() for part in entry.split(':')]
+        values = [value.strip().lower() for value in parts[-1].split('+')]
+        if len(parts) != 2 or '.' not in parts[0] or not all(values):
+            raise ValueError(f"EID_AFFILIATIONS entry {entry!r}: expected <scope>:<affiliation>[+<affiliation>...]")
+        affiliations.setdefault(parts[0].lower(), set()).update(values)
+    return affiliations
+
+
+EID_AFFILIATIONS = parse_eid_affiliations(RAW_EID_AFFILIATIONS)
+
 # Billing of eID use. Every billed institution has the same monthly quota
 # of authentications (logins and signatures, all eID methods together) for
 # the same base price, in SEK; each authentication over the quota costs
@@ -493,7 +525,7 @@ MD_SERVICE_NAMES = {
 
 RAW_MD_ATTRIBUTES = os.environ.get(
     'MD_ATTRIBUTES',
-    default='eduPersonPrincipalName,urn:oid:1.3.6.1.4.1.5923.1.1.1.6;sn,urn:oid:2.5.4.4;givenName,urn:oid:2.5.4.42;displayName,urn:oid:2.16.840.1.113730.3.1.241;eduPersonAssurance,urn:oid:1.3.6.1.4.1.5923.1.1.1.11;mail,urn:oid:0.9.2342.19200300.100.1.3;mailLocalAddress,urn:oid:2.16.840.1.113730.3.1.13',
+    default='eduPersonPrincipalName,urn:oid:1.3.6.1.4.1.5923.1.1.1.6;sn,urn:oid:2.5.4.4;givenName,urn:oid:2.5.4.42;displayName,urn:oid:2.16.840.1.113730.3.1.241;eduPersonAssurance,urn:oid:1.3.6.1.4.1.5923.1.1.1.11;mail,urn:oid:0.9.2342.19200300.100.1.3;mailLocalAddress,urn:oid:2.16.840.1.113730.3.1.13;eduPersonScopedAffiliation,urn:oid:1.3.6.1.4.1.5923.1.1.1.9',
 )
 
 MD_ATTRIBUTES = {attr.split(',')[0]: attr.split(',')[1] for attr in RAW_MD_ATTRIBUTES.split(';')}
