@@ -104,6 +104,7 @@ _environ_base = {
     "HTTP_EDUPERSONPRINCIPALNAME_20": 'dummy-eppn@example.org',
     "HTTP_DISPLAYNAME_20": b64encode('<Attribute>Tëster Kid</Attribute>'.encode("utf-8")).decode('ascii'),
     "HTTP_MAIL_20": b64encode(b'<Attribute>tester@example.org</Attribute>').decode('ascii'),
+    "HTTP_AFFILIATION_20": 'Member@example.org;staff@EXAMPLE.org',
     "HTTP_SHIB_IDENTITY_PROVIDER": 'https://idp',
     "HTTP_SHIB_AUTHENTICATION_METHOD": 'dummy',
     "HTTP_SHIB_AUTHNCONTEXT_CLASS": 'dummy',

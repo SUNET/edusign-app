@@ -168,6 +168,11 @@ def add_attributes_to_session(check_whitelisted=True):
             assurances = []
         session['eduPersonAssurance'] = assurances
 
+        # scoped attribute: plain <affiliation>@<scope> values joined by ';'.
+        # Not every IdP releases it, so a missing header is not an error.
+        raw_affiliations = request.headers.get(f'Affiliation-{attr_schema}', '')
+        session['eduPersonScopedAffiliation'] = [a.strip().lower() for a in raw_affiliations.split(';') if a.strip()]
+
         session['registrationAuthority'] = None
         reg_auth = request.headers.get('Md-Registrationauthority', None)
         if reg_auth is not None:
@@ -507,6 +512,29 @@ def is_whitelisted_for_bankid(app, eppn: str) -> bool:
         return False
 
     return eppn.lower().split('@')[1] in app.config['EID_WHITELIST']
+
+
+def is_allowed_eid_inviter(app, eppn: str, affiliations: list) -> bool:
+    """
+    Check whether a user may invite to sign with eID: their institution is in
+    EID_WHITELIST, and, if EID_AFFILIATIONS restricts it, one of their
+    eduPersonScopedAffiliation values is an allowed affiliation at that scope.
+
+    :param app: the Flask app
+    :param eppn: the eduPersonPrincipalName
+    :param affiliations: the eduPersonScopedAffiliation values, <affiliation>@<scope>
+    :return: whether the user may invite eID signatures
+    """
+    if not is_whitelisted_for_bankid(app, eppn):
+        return False
+
+    scope = eppn.lower().split('@')[1]
+    allowed = app.config['EID_AFFILIATIONS'].get(scope)
+    if allowed is None:
+        return True
+
+    wanted = {f'{affiliation}@{scope}' for affiliation in allowed}
+    return any(affiliation.lower() in wanted for affiliation in affiliations)
 
 
 def fix_recipients(recipients):

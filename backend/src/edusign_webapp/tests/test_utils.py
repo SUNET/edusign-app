@@ -59,6 +59,7 @@ from edusign_webapp.utils import (
     get_previous_signatures,
     get_previous_signatures_xml,
     get_required_assurance,
+    is_allowed_eid_inviter,
     is_whitelisted,
     is_whitelisted_for_bankid,
     prepare_document,
@@ -106,6 +107,7 @@ def test_add_attributes_to_session(app):
         assert session['mail'] == 'tester@example.org'
         assert session['mail_aliases'] == ['tester@example.org']
         assert len(session['eduPersonAssurance']) == 3
+        assert session['eduPersonScopedAffiliation'] == ['member@example.org', 'staff@example.org']
         assert session['organizationName'] == 'Test Org'
         assert session['registrationAuthority'] == 'http://www.swamid.se/'
 
@@ -144,8 +146,9 @@ def test_add_attributes_to_session_attr_schema_11(app):
 
         assert session['saml-attr-schema'] == '11'
         assert session['eppn'] == 'dummy-eppn@example.org'
-        # no eduPersonAssurance header
+        # no eduPersonAssurance or affiliation headers
         assert session['eduPersonAssurance'] == []
+        assert session['eduPersonScopedAffiliation'] == []
 
 
 def test_add_attributes_to_session_missing_eppn(app):
@@ -522,6 +525,27 @@ def test_is_whitelisted_for_bankid(app):
         assert is_whitelisted_for_bankid(app, 'anyone@example.org')
         assert not is_whitelisted_for_bankid(app, 'anyone@other.org')
         assert not is_whitelisted_for_bankid(app, '8112189876')
+
+
+def test_is_allowed_eid_inviter(app):
+    _, app = app
+    app.config['EID_WHITELIST'] = {'example.org': {'customer_id': '', 'agreement': ''}}
+    app.config['EID_AFFILIATIONS'] = {}
+    with app.test_request_context():
+        # unrestricted institution: any member, with or without affiliations
+        assert is_allowed_eid_inviter(app, 'anyone@example.org', [])
+        assert is_allowed_eid_inviter(app, 'anyone@example.org', ['student@example.org'])
+        # not whitelisted, and an eID login (eppn is an ssn)
+        assert not is_allowed_eid_inviter(app, 'anyone@other.org', ['staff@other.org'])
+        assert not is_allowed_eid_inviter(app, '8112189876', [])
+
+        app.config['EID_AFFILIATIONS'] = {'example.org': {'faculty', 'staff'}}
+        assert is_allowed_eid_inviter(app, 'anyone@example.org', ['member@example.org', 'staff@example.org'])
+        assert is_allowed_eid_inviter(app, 'Anyone@Example.org', ['Faculty@EXAMPLE.org'])
+        # other affiliation, other scope, no attribute
+        assert not is_allowed_eid_inviter(app, 'anyone@example.org', ['student@example.org'])
+        assert not is_allowed_eid_inviter(app, 'anyone@example.org', ['staff@other.org'])
+        assert not is_allowed_eid_inviter(app, 'anyone@example.org', [])
 
 
 def test_fix_recipients():
