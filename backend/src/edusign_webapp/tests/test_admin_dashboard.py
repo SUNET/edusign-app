@@ -37,6 +37,7 @@ Tests for the admin dashboard view.
 import time
 from base64 import b64encode
 from datetime import datetime
+from decimal import Decimal
 
 import pytest
 import requests
@@ -293,13 +294,13 @@ def test_eid_usage_report(client):
     assert response.headers['Content-Type'] == 'text/plain; charset=utf-8'
     assert response.headers['Content-Disposition'] == 'attachment; filename="eid-usage-2025-07.txt"'
     assert response.data.decode() == (
-        f"DATE:{datetime.now().date().isoformat()}\n"
-        "\n"
-        "Report on eID usage for July 2025\n"
-        "\n"
-        "Customer id;Agreement number;Basis;Cost;Quantity\n"
-        "AA;ES-020-T;100.00;102.00;2\n"
-        "BB;ES-021-T;100.00;100.00;0\n"
+        f"#DATE:{datetime.now().date().isoformat()}\n"
+        "#\n"
+        "#Report on eID usage for July 2025\n"
+        "#\n"
+        "#Customer id;Agreement number;Basis;Cost;Quantity\n"
+        "AA;ES-020-T;100;102;2\n"
+        "BB;ES-021-T;100;100;0\n"
     )
 
 
@@ -307,9 +308,21 @@ def test_eid_usage_report_empty_month(client):
     response = client.get('/admin/eid-signatures-report?year=2025&month=1')
     assert response.status == '200 OK'
     assert response.data.decode().splitlines()[4:] == [
-        'Customer id;Agreement number;Basis;Cost;Quantity',
-        'AA;ES-020-T;100.00;100.00;0',
-        'BB;ES-021-T;100.00;100.00;0',
+        '#Customer id;Agreement number;Basis;Cost;Quantity',
+        'AA;ES-020-T;100;100;0',
+        'BB;ES-021-T;100;100;0',
+    ]
+
+
+def test_eid_usage_report_rounds_to_whole_sek(client):
+    # 2 uses over the quota at 1.25: 102.50, written as 103 (half up).
+    client.application.config['EXTRA_EID_COST'] = Decimal('1.25')
+    _add_signatures(client, 'sunet.se', 'bankid', 5, timestamp=1752000000000)
+
+    response = client.get('/admin/eid-signatures-report?year=2025&month=7')
+    assert response.data.decode().splitlines()[5:] == [
+        'AA;ES-020-T;100;103;2',
+        'BB;ES-021-T;100;100;0',
     ]
 
 
@@ -371,11 +384,11 @@ def test_eid_usage_report_to_nextcloud(client, monkeypatch, mkcol_status):
     ]
     assert calls[0][2] is None
     assert calls[1][2].decode().splitlines()[2:] == [
-        'Report on eID usage for July 2025',
-        '',
-        'Customer id;Agreement number;Basis;Cost;Quantity',
-        'AA;ES-020-T;100.00;102.00;2',
-        'BB;ES-021-T;100.00;100.00;0',
+        '#Report on eID usage for July 2025',
+        '#',
+        '#Customer id;Agreement number;Basis;Cost;Quantity',
+        'AA;ES-020-T;100;102;2',
+        'BB;ES-021-T;100;100;0',
     ]
 
 
@@ -406,7 +419,7 @@ def test_eid_usage_report_to_nextcloud_share(client, monkeypatch):
     assert [(c[0], c[1], c[3]) for c in calls] == [
         ('PUT', 'https://cloud.example.se/public.php/dav/files/9iklasefipuhsiou/eid-usage-2025-07.txt', ('9iklasefipuhsiou', 'share-pw')),
     ]
-    assert calls[0][2].decode().splitlines()[2] == 'Report on eID usage for July 2025'
+    assert calls[0][2].decode().splitlines()[2] == '#Report on eID usage for July 2025'
 
 
 def test_eid_usage_report_to_nextcloud_share_failure(client, monkeypatch):
