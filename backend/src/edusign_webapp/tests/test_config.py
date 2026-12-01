@@ -57,6 +57,28 @@ def test_config(client):
     assert data['payload']['signer_attributes']['eppn'] == "dummy-eppn@example.org"
 
 
+def test_allow_bankid_signatures_by_affiliation(client):
+    # the test user is at example.org, eID whitelisted, with affiliations
+    # member@example.org and staff@example.org in the session
+    assert client.get('/sign/').status == '200 OK'
+    config = client.application.config
+
+    def allowed():
+        return json.loads(client.get('/sign/config').data)['payload']['allow_bankid_signatures']
+
+    # no restriction for example.org
+    assert allowed()
+    # restricted to an affiliation the user does not have
+    config['EID_AFFILIATIONS'] = {'example.org': {'faculty'}}
+    assert not allowed()
+    # restricted to one they have
+    config['EID_AFFILIATIONS'] = {'example.org': {'faculty', 'staff'}}
+    assert allowed()
+    # not eID whitelisted at all
+    config['EID_WHITELIST'] = {}
+    assert not allowed()
+
+
 def test_config_custom(client_custom):
     config_dict = {'https://idp': {'send_signed': True, 'skip_final': True, 'ordered_invitations': True, 'allow_bankid': False}}
 
