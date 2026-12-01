@@ -2151,6 +2151,10 @@ def create_multi_sign_request(data: dict) -> dict:
         current_app.logger.error(f"User {session['mail']} is trying to create an invitation as {data['owner']}")
         return {'error': True, 'message': gettext("You cannot invite as %(owner)s") % {'owner': data['owner']}}
 
+    if any(invite.get('alloweid', False) for invite in data['invites']) and not _eid_inviter_allowed():
+        current_app.logger.error(f"User {session['eppn']} is not allowed to invite signatures with eID")
+        return {'error': True, 'message': gettext('You are not allowed to invite signatures with Swedish eID')}
+
     for invite in data['invites']:
         invite['email'] = invite['email'].lower()
 
