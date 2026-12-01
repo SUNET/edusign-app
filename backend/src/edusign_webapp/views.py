@@ -84,8 +84,8 @@ from edusign_webapp.utils import (
     get_invitations,
     get_previous_signatures,
     get_previous_signatures_xml,
+    is_allowed_eid_inviter,
     is_whitelisted,
-    is_whitelisted_for_bankid,
     prepare_document,
     pretty_print_any,
     pretty_print_xml,
@@ -1150,6 +1150,20 @@ def get_config() -> dict:
     return _get_ui_config(payload)
 
 
+def _eid_inviter_allowed() -> bool:
+    """
+    Whether the user in the session may invite to sign with eID: the feature
+    is on, their institution is in EID_WHITELIST, and EID_AFFILIATIONS, if it
+    restricts the institution, lists one of their affiliations. A session from
+    before affiliations were recorded has none, so it is denied for a
+    restricted institution until the next login.
+    """
+    if not current_app.config['ALLOW_BANKID']:
+        return False
+    affiliations = session.get('eduPersonScopedAffiliation', [])
+    return is_allowed_eid_inviter(current_app, session['eppn'], affiliations)
+
+
 def _get_ui_config(payload: dict, invite_key: str = '', stale_from: str = 'none') -> dict:
 
     invites = get_invitations(remove_finished=True, invite_key=invite_key)
@@ -1192,11 +1206,7 @@ def _get_ui_config(payload: dict, invite_key: str = '', stale_from: str = 'none'
     payload['loading'] = False
     payload['stale_from'] = stale_from
 
-    allow_bankid = False
-    if current_app.config['ALLOW_BANKID']:
-        if is_whitelisted_for_bankid(current_app, session['eppn']):
-            allow_bankid = True
-    payload['allow_bankid_signatures'] = allow_bankid
+    payload['allow_bankid_signatures'] = _eid_inviter_allowed()
 
     payload['user_info_detail'] = current_app.config['USER_INFO_DETAIL']
 
