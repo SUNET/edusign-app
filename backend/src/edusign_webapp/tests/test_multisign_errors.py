@@ -200,6 +200,43 @@ def test_create_alloweid(client, monkeypatch, sample_doc_1):
     assert resp_data['message'] == 'Success sending invitations to sign'
 
 
+def test_create_alloweid_not_eid_whitelisted(client, monkeypatch, sample_doc_1):
+    csrf_token = _csrf_setup(client, monkeypatch)
+    client.application.config['EID_WHITELIST'] = {}
+
+    resp_data = _create_invitation(client, csrf_token, sample_doc_1, [INVITE_0_EID, INVITE_1])
+
+    assert resp_data['error']
+    assert resp_data['message'] == 'You are not allowed to invite signatures with Swedish eID'
+    assert _pending_invites(client, sample_doc_1['key']) == []
+
+
+def test_create_alloweid_affiliation_denied(client, monkeypatch, sample_doc_1):
+    # the test user has member@example.org and staff@example.org
+    csrf_token = _csrf_setup(client, monkeypatch)
+    client.application.config['EID_AFFILIATIONS'] = {'example.org': {'faculty'}}
+
+    resp_data = _create_invitation(client, csrf_token, sample_doc_1, [INVITE_0_EID, INVITE_1])
+
+    assert resp_data['error']
+    assert resp_data['message'] == 'You are not allowed to invite signatures with Swedish eID'
+    assert _pending_invites(client, sample_doc_1['key']) == []
+
+    # without the eID flag the same user may still invite
+    resp_data = _create_invitation(client, csrf_token, sample_doc_1, [INVITE_0, INVITE_1])
+
+    assert resp_data['message'] == 'Success sending invitations to sign'
+
+
+def test_create_alloweid_affiliation_allowed(client, monkeypatch, sample_doc_1):
+    csrf_token = _csrf_setup(client, monkeypatch)
+    client.application.config['EID_AFFILIATIONS'] = {'example.org': {'faculty', 'staff'}}
+
+    resp_data = _create_invitation(client, csrf_token, sample_doc_1, [INVITE_0_EID, INVITE_1])
+
+    assert resp_data['message'] == 'Success sending invitations to sign'
+
+
 def test_create_ordered(client, monkeypatch, sample_doc_1):
     csrf_token = _csrf_setup(client, monkeypatch)
 
