@@ -246,8 +246,9 @@ def test_admin_dashboard_whitelists(client):
     assert scopes.count(b'<tr>') == 2  # the header row and one scope
     assert b'<tr><td>example.org</td></tr>' in scopes
     eid = terse.split(b'id="eid-whitelist"')[1].split(b'</table>')[0]
-    assert eid.count(b'<tr>') == 4
+    assert eid.count(b'<tr>') == 5
     assert b'<td>dev.eduid.se</td><td></td><td></td><td>no</td>' in eid
+    assert b'<td>example.org</td><td></td><td></td><td>no</td>' in eid
     assert b'<td>eduid.se</td><td>BB</td><td>ES-021-T</td><td>yes</td>' in eid
     assert b'<td>sunet.se</td><td>AA</td><td>ES-020-T</td><td>yes</td>' in eid
     assert eid.index(b'<td>dev.eduid.se') < eid.index(b'<td>eduid.se') < eid.index(b'<td>sunet.se')
@@ -418,7 +419,7 @@ def test_admin_dashboard_current_month_only(client):
     assert b'>4</text>' in response.data
     assert b'cy="30.0"' in response.data
     # one line per institution in the whitelist, even without uses
-    assert response.data.count(b'class="eid-series"') == 3
+    assert response.data.count(b'class="eid-series"') == 4
     assert b'<title>eduid.se</title>' in response.data
     # the report dialog offers the years from the earliest row to now, and
     # preselects the previous month
