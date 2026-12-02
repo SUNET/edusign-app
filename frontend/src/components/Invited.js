@@ -24,6 +24,8 @@ import {
 import { disablePolling, enablePolling } from "slices/Poll";
 import { setActiveId, unsetActiveId } from "slices/Overlay";
 import { enableFastSignature } from "slices/FastSignature";
+import { getLocation } from "slices/fetch-utils";
+import { startSigningDoc } from "slices/Documents";
 
 /**
  * @desc eduSign component showing a list of signing invitations by the logged in user.
@@ -65,7 +67,7 @@ function Invited(props) {
         getPartiallySignedDoc({
           key: docKey,
           stateKey: "pending_multisign",
-          intl: props.intl,
+          intl: intl,
           showForced: false,
           show: true,
         }),
