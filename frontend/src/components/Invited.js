@@ -219,18 +219,6 @@ function Invited(props) {
               />
             )}
             {["loaded", "selected"].includes(doc.state) && (
-              <FastSignatureContainer doc={doc} intl={intl} />
-            )}
-            {doc.state === "unconfirmed" && doc.type.endsWith("/xml") && (
-              <ForcedXMLPreviewContainer
-                doc={doc}
-                index={Number(index)}
-                handleClose={handleCloseForcedPreview}
-                handleConfirm={handleConfirmForcedPreview(props)}
-                handleUnConfirm={handleUnConfirmForcedPreview}
-              />
-            )}
-            {["loaded", "selected"].includes(doc.state) && (
               <DelegateFormContainer doc={doc} index={doc.name} />
             )}
           </React.Fragment>
