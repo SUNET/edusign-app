@@ -32,12 +32,11 @@ import { startSigningDoc } from "slices/Documents";
  *
  * @component
  */
-function Invited(props) {
+function Invited() {
   const invited = useAppSelector((state) => state.main.pending_multisign);
   const size = useAppSelector((state) => state.main.size);
   const name = useAppSelector((state) => state.main.signer_attributes?.name);
   const mail = useAppSelector((state) => state.main.signer_attributes?.mail);
-
   const intl = useIntl();
   const dispatch = useAppDispatch();
 
@@ -53,9 +52,9 @@ function Invited(props) {
     };
   }
 
-  function handleSendToSign(props, doc) {
+  function handleSendToSign(_props, doc) {
     return async () => {
-      await dispatch(startSigningDoc({ doc: doc, intl: intl }));
+      await dispatch(startSigningDoc({ doc, intl }));
     };
   }
 
@@ -102,16 +101,16 @@ function Invited(props) {
     };
   }
 
-  function handleCloseForcedPreview(name) {
+  function handleCloseForcedPreview(docName) {
     return () => {
       dispatch(enablePolling());
       dispatch(unsetSpinning());
-      dispatch(hideForcedInvitedPreview(name));
+      dispatch(hideForcedInvitedPreview(docName));
       dispatch(unsetActiveId());
     };
   }
 
-  function handleConfirmForcedPreview(props) {
+  function handleConfirmForcedPreview() {
     return (doc) => {
       return async () => {
         dispatch(confirmForcedInvitedPreview(doc.key));
@@ -202,7 +201,7 @@ function Invited(props) {
                 doc={doc}
                 index={Number(index)}
                 handleClose={handleCloseForcedPreview}
-                handleConfirm={handleConfirmForcedPreview(props)}
+                handleConfirm={handleConfirmForcedPreview()}
                 handleUnConfirm={handleUnConfirmForcedPreview}
               />
             )}
@@ -214,7 +213,7 @@ function Invited(props) {
                 doc={doc}
                 index={Number(index)}
                 handleClose={handleCloseForcedPreview}
-                handleConfirm={handleConfirmForcedPreview(props)}
+                handleConfirm={handleConfirmForcedPreview()}
                 handleUnConfirm={handleUnConfirmForcedPreview}
               />
             )}
