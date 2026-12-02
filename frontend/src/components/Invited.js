@@ -112,8 +112,8 @@ function Invited(props) {
   function handleConfirmForcedPreview(props) {
     return (doc) => {
       return async () => {
-        await dispatch(confirmForcedInvitedPreview(doc.key));
-        await dispatch(hideForcedInvitedPreview(doc.name));
+        dispatch(confirmForcedInvitedPreview(doc.key));
+        dispatch(hideForcedInvitedPreview(doc.name));
         // Approving the preview never starts signing on its own. For every
         // signature method (including eID / BankID / Freja) we open the fast
         // signature modal, so the user has to click "Sign" to trigger signing.
@@ -159,7 +159,7 @@ function Invited(props) {
     };
   }
 
-  if (invited.length === 0) return "";
+  if (invited.length === 0) return null;
   return (
     <>
       {invited.map((doc, index) => {
@@ -229,12 +229,7 @@ function Invited(props) {
               />
             )}
             {["loaded", "selected"].includes(doc.state) && (
-              <DelegateFormContainer
-                doc={doc}
-                index={doc.name}
-                // handleClose={handleCloseDelegateForm}
-                // handleSubmit={handleSubmitDelegateForm}
-              />
+              <DelegateFormContainer doc={doc} index={doc.name} />
             )}
           </React.Fragment>
         );
