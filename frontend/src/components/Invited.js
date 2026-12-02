@@ -35,8 +35,8 @@ import { startSigningDoc } from "slices/Documents";
 function Invited(props) {
   const invited = useAppSelector((state) => state.main.pending_multisign);
   const size = useAppSelector((state) => state.main.size);
-  const name = useAppSelector((state) => state.main.signer_attributes.name);
-  const mail = useAppSelector((state) => state.main.signer_attributes.mail);
+  const name = useAppSelector((state) => state.main.signer_attributes?.name);
+  const mail = useAppSelector((state) => state.main.signer_attributes?.mail);
 
   const intl = useIntl();
   const dispatch = useAppDispatch();
