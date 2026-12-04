@@ -1,15 +1,14 @@
 import React, { useMemo, useState } from "react";
-import PropTypes from "prop-types";
 import { FormattedMessage } from "react-intl";
 import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
 import { Document, Page } from "react-pdf";
-
 import Pagination from "components/Pagination";
 import { docToFile } from "components/utils";
-
 import "styles/DocPreview.scss";
 import "react-pdf/dist/Page/AnnotationLayer.css";
+import { useAppSelector } from "init-app/hooks";
+import { EduSignDocument } from "./DocManager";
 
 const documentOptions = {
   cMapUrl: "/js/cmaps/",
@@ -17,26 +16,32 @@ const documentOptions = {
   enableXfa: true,
 };
 
+interface DocPreviewProps {
+  doc: EduSignDocument;
+  index: number;
+  handleClose: (name: string) => () => void;
+}
+
 /**
  * @desc To show a modal dialog with a paginated view of a PDF, using PDF.js.
  * @component
  */
-function DocPreview(props) {
+function DocPreview(props: DocPreviewProps) {
   const docFile = useMemo(() => docToFile(props.doc), [props.doc]);
+  const width = useAppSelector((state) => state.main.width);
+  const [numPages, setNumPages] = useState<number | null>(null);
+  const [pageNumber, setPageNumber] = useState<number>(1);
 
-  const [numPages, setNumPages] = useState(null);
-  const [pageNumber, setPageNumber] = useState(1);
-
-  function onDocumentLoadSuccess({ numPages }) {
+  function onDocumentLoadSuccess({ numPages }: { numPages: number }) {
     setNumPages(numPages);
   }
 
-  function changePage(offset) {
+  function changePage(offset: number) {
     setPageNumber((prevPageNumber) => prevPageNumber + offset);
   }
 
   function firstPage() {
-    setPageNumber((prevPageNumber) => 1);
+    setPageNumber(1);
   }
 
   function previousPage() {
@@ -48,7 +53,7 @@ function DocPreview(props) {
   }
 
   function lastPage() {
-    setPageNumber((prevPageNumber) => numPages);
+    setPageNumber(numPages ?? 1);
   }
 
   return (
@@ -66,20 +71,11 @@ function DocPreview(props) {
           }}
           options={documentOptions}
         >
-          {(props.width < 550 && (
-            <Page
-              pageNumber={pageNumber}
-              width={props.width - 20}
-              renderInteractiveForms={false}
-              renderAnnotationLayer={true}
-            />
-          )) || (
-            <Page
-              pageNumber={pageNumber}
-              renderInteractiveForms={false}
-              renderAnnotationLayer={true}
-            />
-          )}
+          <Page
+            pageNumber={pageNumber}
+            width={width < 550 ? width - 20 : undefined}
+            renderForms={false}
+          />
         </Document>
       </Modal.Body>
 
@@ -107,14 +103,5 @@ function DocPreview(props) {
     </Modal>
   );
 }
-
-DocPreview.propTypes = {
-  /**
-   * The document to preview.
-   */
-  handleClose: PropTypes.func,
-  doc: PropTypes.object,
-  index: PropTypes.number,
-};
 
 export default DocPreview;
