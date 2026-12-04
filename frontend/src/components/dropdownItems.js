@@ -1,6 +1,6 @@
 import React from "react";
 import { FormattedMessage } from "react-intl";
-import ESDropdownItem from "containers/DropdownItem";
+import ESDropdownItem from "components/DropdownItem";
 
 export const createTemplateMenuItem = (props, doc) => (
   <ESDropdownItem
