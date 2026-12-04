@@ -1,6 +1,6 @@
 {
   "name": "edusign-front",
-  "version": "1.5.2r26",
+  "version": "1.5.2r27",
   "description": "",
   "browser": "src/entry-points/index.js",
   "scripts": {
