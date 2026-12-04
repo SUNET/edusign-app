@@ -75,8 +75,8 @@ function UserInfo() {
                 />
               </div>
               <div className="user-attr-value">
-                {mail_aliases.map((alias, i) => (
-                  <div className="user-attr-value-list-item" key={i}>
+                {mail_aliases.map((alias) => (
+                  <div className="user-attr-value-list-item" key={alias}>
                     {alias}
                   </div>
                 ))}
@@ -114,8 +114,8 @@ function UserInfo() {
                 />
               </div>
               <div className="user-attr-value">
-                {assurance_levels.map((level, i) => (
-                  <div className="user-attr-value-list-item" key={i}>
+                {assurance_levels.map((level) => (
+                  <div className="user-attr-value-list-item" key={level}>
                     {level}
                   </div>
                 ))}
