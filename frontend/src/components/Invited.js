@@ -4,7 +4,7 @@ import { injectIntl } from "init-app/intl";
 
 import ForcedPreviewContainer from "containers/ForcedPreview";
 import ForcedXMLPreviewContainer from "containers/ForcedXMLPreview";
-import DocPreviewContainer from "containers/DocPreview";
+import DocPreview from "components/DocPreview";
 import XMLPreviewContainer from "containers/XMLPreview";
 import DocumentInvited from "components/DocumentInvited";
 import DelegateFormContainer from "containers/DelegateForm";
@@ -24,9 +24,7 @@ class Invited extends Component {
       <>
         {this.props.invited.map((doc, index) => {
           const Preview =
-            doc.type === "application/pdf"
-              ? DocPreviewContainer
-              : XMLPreviewContainer;
+            doc.type === "application/pdf" ? DocPreview : XMLPreviewContainer;
           const ForcedPreview =
             doc.type === "application/pdf"
               ? ForcedPreviewContainer
