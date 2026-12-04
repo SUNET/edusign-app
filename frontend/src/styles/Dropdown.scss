@@ -1,1 +1,7 @@
 @use "./variables" as *;
+
+.dropdown-menu .dropdown-item:focus,
+.dropdown-menu .dropdown-item:hover {
+  color: $text-color;
+  background-color: $mid-gray;
+}
