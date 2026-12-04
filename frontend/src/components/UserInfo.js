@@ -40,7 +40,7 @@ function UserInfo() {
       <Modal.Header closeButton>
         <Modal.Title>
           <FormattedMessage
-            defaultMessage={`User information.`}
+            defaultMessage="User information."
             key="user-info-modal"
           />
         </Modal.Title>
@@ -49,95 +49,88 @@ function UserInfo() {
         <div className="user-info-holder">
           {details.includes("display_name") && (
             <div className="user-attr-holder">
-              <div className="user-attr-name-holder">
+              <div className="user-attr-label">
                 <FormattedMessage
-                  defaultMessage={"Display name"}
+                  defaultMessage="Display name"
                   key="user-info-display-name"
                 />
               </div>
-              <div className="user-attr-value-holder">{display_name}</div>
+              <div className="user-attr-value">{display_name}</div>
             </div>
           )}
           {details.includes("mail") && (
             <div className="user-attr-holder">
-              <div className="user-attr-name-holder">
-                <FormattedMessage
-                  defaultMessage={"Mail"}
-                  key="user-info-mail"
-                />
+              <div className="user-attr-label">
+                <FormattedMessage defaultMessage="Mail" key="user-info-mail" />
               </div>
-              <div className="user-attr-value-holder">{mail}</div>
+              <div className="user-attr-value">{mail}</div>
             </div>
           )}
           {details.includes("mail_aliases") && (
             <div className="user-attr-holder">
-              <div className="user-attr-name-holder">
+              <div className="user-attr-label">
                 <FormattedMessage
-                  defaultMessage={"Mail aliases"}
+                  defaultMessage="Mail aliases"
                   key="user-info-mail-aliases"
                 />
               </div>
-              <div className="user-attr-value-holder">
-                <div className="user-attr-value-list-holder">
-                  {mail_aliases.map((alias, i) => (
-                    <div className="user-attr-value-list-item" key={i}>
-                      {alias}
-                    </div>
-                  ))}
-                </div>
+              <div className="user-attr-value">
+                {mail_aliases.map((alias, i) => (
+                  <div className="user-attr-value-list-item" key={i}>
+                    {alias}
+                  </div>
+                ))}
               </div>
             </div>
           )}
           {details.includes("idp") && (
             <div className="user-attr-holder">
-              <div className="user-attr-name-holder">
+              <div className="user-attr-label">
                 <FormattedMessage
-                  defaultMessage={"Identity Provider"}
+                  defaultMessage="Identity Provider"
                   key="user-info-identity-provider"
                 />
               </div>
-              <div className="user-attr-value-holder">{identity_provider}</div>
+              <div className="user-attr-value">{identity_provider}</div>
             </div>
           )}
           {details.includes("eppn") && (
             <div className="user-attr-holder">
-              <div className="user-attr-name-holder">
+              <div className="user-attr-label">
                 <FormattedMessage
-                  defaultMessage={"User identity"}
+                  defaultMessage="User identity"
                   key="user-info-user-identity"
                 />
               </div>
-              <div className="user-attr-value-holder">{eppn}</div>
+              <div className="user-attr-value">{eppn}</div>
             </div>
           )}
           {details.includes("loa") && (
             <div className="user-attr-holder">
-              <div className="user-attr-name-holder">
+              <div className="user-attr-label">
                 <FormattedMessage
-                  defaultMessage={"Assurance levels"}
+                  defaultMessage="Assurance levels"
                   key="user-info-assurance-levels"
                 />
               </div>
-              <div className="user-attr-value-holder">
-                <div className="user-attr-value-list-holder">
-                  {assurance_levels.map((level, i) => (
-                    <div className="user-attr-value-list-item" key={i}>
-                      {level}
-                    </div>
-                  ))}
-                </div>
+              <div className="user-attr-value">
+                {assurance_levels.map((level, i) => (
+                  <div className="user-attr-value-list-item" key={i}>
+                    {level}
+                  </div>
+                ))}
               </div>
             </div>
           )}
           {details.includes("authn_context") && (
             <div className="user-attr-holder">
-              <div className="user-attr-name-holder">
+              <div className="user-attr-label">
                 <FormattedMessage
-                  defaultMessage={"Authn Context"}
+                  defaultMessage="Authn Context"
                   key="user-info-authn-context"
                 />
               </div>
-              <div className="user-attr-value-holder">{authn_context}</div>
+              <div className="user-attr-value">{authn_context}</div>
             </div>
           )}
         </div>
