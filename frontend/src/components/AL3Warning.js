@@ -22,7 +22,8 @@ function AL3Warning() {
       show={show}
       onHide={handleClose}
       keyboard={false}
-      dialogClassName="modal-55w"
+      className="al3-warning-modal"
+      backdropClassName="al3-warning-backdrop"
       backdrop="static"
       centered
     >

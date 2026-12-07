@@ -1,11 +1,19 @@
 @use "./variables" as *;
 
-.modal-55w {
-  width: 55%;
-}
-
 .al3-warning-holder {
   .al3-warning-text {
     line-height: 1.5rem;
+  }
+}
+
+.modal-backdrop.al3-warning-backdrop {
+  z-index: 1060;
+}
+
+.modal.al3-warning-modal {
+  z-index: 1065;
+
+  .modal-dialog {
+    max-width: min(28rem, calc(100% - 2rem));
   }
 }
