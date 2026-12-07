@@ -15,7 +15,7 @@ import {
   requiredField,
   optionalField,
 } from "components/InviteesWidget";
-import AL3WarningContainer from "containers/AL3Warning";
+import AL3Warning from "components/AL3Warning";
 import { nameForCopy } from "components/utils";
 import { sendsignedControl, skipFinalControl } from "components/widgets";
 import {
@@ -388,7 +388,7 @@ class InviteForm extends React.Component {
             </Modal>
           )}
         </Formik>
-        <AL3WarningContainer />
+        <AL3Warning />
       </>
     );
   }
