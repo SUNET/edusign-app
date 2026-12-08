@@ -6,7 +6,7 @@ import DocPreviewContainer from "containers/DocPreview";
 import XMLPreviewContainer from "containers/XMLPreview";
 import InviteFormContainer from "containers/InviteForm";
 import OwnedContainer from "containers/Owned";
-import InvitedContainer from "containers/Invited";
+import Invited from "components/Invited";
 import ConfirmDialogContainer from "containers/ConfirmDialog";
 import DocumentLocal from "components/DocumentLocal";
 import DocumentTemplate from "components/DocumentTemplate";
@@ -263,7 +263,7 @@ function DocManager(props: Readonly<DocManagerProps>) {
                 />
               </p>
             ))}
-          <InvitedContainer />
+          <Invited />
         </fieldset>
       )}
       {!unauthn && (
