@@ -39,7 +39,7 @@ import uuid
 from base64 import b64decode
 from collections import defaultdict
 from datetime import datetime, timedelta
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from email.utils import formataddr
 from typing import Any, Dict, List, Tuple, Union
 
@@ -369,11 +369,12 @@ def dashboard():
 def _eid_usage_report(year, month):
     """
     Billing report of the eID logins and signatures in one calendar month,
-    as text: a DATE line, a title line, and one line per institution with
-    a customer id in EID_WHITELIST, sorted by customer id:
+    as text: a DATE line, a title line and a column header, each starting
+    with `#` as do the empty lines between them, and one line per
+    institution with a customer id in EID_WHITELIST, sorted by customer id:
     Customer id;Agreement number;Basis;Cost;Quantity. Basis is
     EID_BASE_PRICE, Quantity the uses over the joint EID_QUOTA, and Cost
-    Basis + EXTRA_EID_COST x Quantity, in SEK with two decimals.
+    Basis + EXTRA_EID_COST x Quantity, in whole SEK, rounded half up.
 
     :param year: the year of the month
     :param month: the month, 1 to 12
@@ -388,19 +389,22 @@ def _eid_usage_report(year, month):
     extra_cost = current_app.config['EXTRA_EID_COST']
     usage = {row['organization']: row for row in _eid_usage(_payable_records(), whitelist, quota, start, end)}
 
-    cents = Decimal('0.01')
-    lines = [
+    def sek(amount):
+        return amount.quantize(Decimal('1'), rounding=ROUND_HALF_UP)
+
+    lead = [
         f"DATE:{datetime.now().date().isoformat()}",
         '',
         f"Report on eID usage for {start.strftime('%B %Y')}",
         '',
         'Customer id;Agreement number;Basis;Cost;Quantity',
     ]
+    lines = ['#' + line for line in lead]
     billed = sorted((entry['customer_id'], entry['agreement'], scope) for scope, entry in whitelist.items() if entry['customer_id'])
     for customer_id, agreement, scope in billed:
         quantity = usage[scope]['over']
         cost = basis + extra_cost * quantity
-        lines.append(f"{customer_id};{agreement};{basis.quantize(cents)};{cost.quantize(cents)};{quantity}")
+        lines.append(f"{customer_id};{agreement};{sek(basis)};{sek(cost)};{quantity}")
 
     return f"eid-usage-{year}-{month:02d}.txt", '\n'.join(lines) + '\n'
 
