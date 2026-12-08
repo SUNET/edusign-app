@@ -428,6 +428,53 @@ def test_edit_added_alloweid(client, monkeypatch, sample_doc_1):
     assert resp_data['message'] == "Success editing invitation to sign 'test1.pdf'"
 
 
+def test_edit_alloweid_affiliation_denied(client, monkeypatch, sample_doc_1):
+    csrf_token = _csrf_setup(client, monkeypatch)
+    _create_invitation(client, csrf_token, sample_doc_1, [INVITE_0, INVITE_1])
+    client.application.config['EID_AFFILIATIONS'] = {'example.org': {'faculty'}}
+
+    resp_data = _post(
+        client, '/sign/edit-multi-sign', csrf_token, _edit_payload(sample_doc_1['key'], [INVITE_0_EID, INVITE_1])
+    )
+
+    assert resp_data['error']
+    assert resp_data['message'] == 'You are not allowed to invite signatures with Swedish eID'
+    assert [bool(i['alloweid']) for i in _pending_invites(client, sample_doc_1['key'])] == [False, False]
+
+
+def test_edit_keeps_stored_alloweid_under_restriction(client, monkeypatch, sample_doc_1):
+    # the flag already stored for invite0 is kept, so the invitation stays editable
+    csrf_token = _csrf_setup(client, monkeypatch)
+    _create_invitation(client, csrf_token, sample_doc_1, [INVITE_0_EID, INVITE_1])
+    client.application.config['EID_AFFILIATIONS'] = {'example.org': {'faculty'}}
+
+    resp_data = _post(
+        client, '/sign/edit-multi-sign', csrf_token, _edit_payload(sample_doc_1['key'], [INVITE_0_EID, INVITE_1])
+    )
+
+    assert resp_data['message'] == "Success editing invitation to sign 'test1.pdf'"
+    assert [bool(i['alloweid']) for i in _pending_invites(client, sample_doc_1['key'])] == [True, False]
+
+    # but the flag cannot be moved to another invitee
+    resp_data = _post(
+        client, '/sign/edit-multi-sign', csrf_token, _edit_payload(sample_doc_1['key'], [INVITE_0, INVITE_1_EID])
+    )
+
+    assert resp_data['error']
+
+
+def test_edit_without_alloweid_under_restriction(client, monkeypatch, sample_doc_1):
+    csrf_token = _csrf_setup(client, monkeypatch)
+    _create_invitation(client, csrf_token, sample_doc_1, [INVITE_0, INVITE_1])
+    client.application.config['EID_AFFILIATIONS'] = {'example.org': {'faculty'}}
+
+    resp_data = _post(
+        client, '/sign/edit-multi-sign', csrf_token, _edit_payload(sample_doc_1['key'], [INVITE_0, INVITE_2])
+    )
+
+    assert resp_data['message'] == "Success editing invitation to sign 'test1.pdf'"
+
+
 def test_edit_added_and_removed_mail_failure(client, monkeypatch, sample_doc_1):
     csrf_token = _csrf_setup(client, monkeypatch)
     _create_invitation(client, csrf_token, sample_doc_1, [INVITE_0, INVITE_1])

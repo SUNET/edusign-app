@@ -2379,6 +2379,14 @@ def edit_multi_sign_request(data: dict) -> dict:
     for invite in current_pending:
         invite['email'] = invite['email'].lower()
 
+    # an inviter who may not invite eID signatures (any more) can keep the
+    # flags already stored, so the invitation stays editable, but not set new ones
+    stored_eid = {i['email'] for i in orig_pending if i.get('alloweid', False)}
+    new_eid = [i for i in current_pending if i.get('alloweid', False) and i['email'] not in stored_eid]
+    if new_eid and not _eid_inviter_allowed():
+        current_app.logger.error(f"User {session['eppn']} is not allowed to invite signatures with eID")
+        return {'error': True, 'message': gettext('You are not allowed to invite signatures with Swedish eID')}
+
     try:
         current_app.extensions['doc_store'].set_sendsigned(key, sendsigned)
         current_app.extensions['doc_store'].set_skipfinal(key, skipfinal)
