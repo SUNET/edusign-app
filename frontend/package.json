@@ -84,7 +84,7 @@
     "postcss-loader": "^8.1.1",
     "postcss-modules": "^6.0.0",
     "prettier": "3.2.5",
-    "puppeteer": "^22.6.0",
+    "puppeteer": "^26.0.0",
     "react-refresh": "^0.14.0",
     "redux-mock-store": "^1.5.4",
     "sass-loader": "^14.1.1",
