@@ -1,7 +1,6 @@
 import React from "react";
 import ForcedPreviewContainer from "containers/ForcedPreview";
 import ForcedXMLPreviewContainer from "containers/ForcedXMLPreview";
-import DocPreviewContainer from "containers/DocPreview";
 import XMLPreviewContainer from "containers/XMLPreview";
 import DocumentInvited from "components/DocumentInvited";
 import DelegateFormContainer from "containers/DelegateForm";
@@ -26,6 +25,7 @@ import { setActiveId, unsetActiveId } from "slices/Overlay";
 import { enableFastSignature } from "slices/FastSignature";
 import { getLocation } from "slices/fetch-utils";
 import { startSigningDoc } from "slices/Documents";
+import DocPreview from "./DocPreview";
 
 /**
  * @desc eduSign component showing a list of signing invitations by the logged in user.
@@ -165,9 +165,7 @@ function Invited() {
     <>
       {invited.map((doc, index) => {
         const Preview =
-          doc.type === "application/pdf"
-            ? DocPreviewContainer
-            : XMLPreviewContainer;
+          doc.type === "application/pdf" ? DocPreview : XMLPreviewContainer;
         const ForcedPreview =
           doc.type === "application/pdf"
             ? ForcedPreviewContainer

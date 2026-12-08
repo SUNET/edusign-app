@@ -2,7 +2,7 @@ import React, { Component } from "react";
 import PropTypes from "prop-types";
 import { injectIntl } from "init-app/intl";
 
-import DocPreviewContainer from "containers/DocPreview";
+import DocPreview from "components/DocPreview";
 import XMLPreviewContainer from "containers/XMLPreview";
 import ReInviteFormContainer from "containers/ReInviteForm";
 import ConfirmDialogContainer from "containers/ConfirmDialog";
@@ -22,9 +22,7 @@ class Owned extends Component {
       <>
         {this.props.owned.map((doc, index) => {
           const Preview =
-            doc.type === "application/pdf"
-              ? DocPreviewContainer
-              : XMLPreviewContainer;
+            doc.type === "application/pdf" ? DocPreview : XMLPreviewContainer;
           return (
             <React.Fragment key={doc.name}>
               <DocumentOwned key="0" doc={doc} {...this.props} />

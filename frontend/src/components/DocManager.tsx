@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { FormattedMessage, useIntl, IntlShape } from "react-intl";
 import ForcedPreviewContainer from "containers/ForcedPreview";
 import ForcedXMLPreviewContainer from "containers/ForcedXMLPreview";
-import DocPreviewContainer from "containers/DocPreview";
+import DocPreview from "components/DocPreview";
 import XMLPreviewContainer from "containers/XMLPreview";
 import InviteFormContainer from "containers/InviteForm";
 import OwnedContainer from "containers/Owned";
@@ -325,7 +325,7 @@ function DocManager(props: Readonly<DocManagerProps>) {
                       })}
                       confirm={props.handleTemplateRemove(doc.id, props)}
                     />
-                    <DocPreviewContainer
+                    <DocPreview
                       doc={doc}
                       handleClose={props.handleCloseTemplatePreview}
                       index={Number(index)}
@@ -453,7 +453,7 @@ function DocManager(props: Readonly<DocManagerProps>) {
                       "signed",
                     ].includes(doc.state) &&
                       doc.type.endsWith("/pdf") && (
-                        <DocPreviewContainer
+                        <DocPreview
                           doc={doc}
                           handleClose={props.handleClosePreview}
                           index={Number(index)}
