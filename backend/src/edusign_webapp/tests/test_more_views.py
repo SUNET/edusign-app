@@ -238,7 +238,8 @@ def test_admin_dashboard_empty(client):
 def test_admin_dashboard_whitelists(client):
     # the configured whitelists: SCOPE_WHITELIST as one scope per row, and
     # EID_WHITELIST with customer id and agreement, sorted by scope; an
-    # entry without a customer id is whitelisted but not billed
+    # entry without a customer id is whitelisted but not billed; the last
+    # column shows the EID_AFFILIATIONS restriction, or "any"
     response = client.get('/admin/dashboard')
     assert response.status == '200 OK'
     terse = _terse(response.data)
@@ -247,10 +248,10 @@ def test_admin_dashboard_whitelists(client):
     assert b'<tr><td>example.org</td></tr>' in scopes
     eid = terse.split(b'id="eid-whitelist"')[1].split(b'</table>')[0]
     assert eid.count(b'<tr>') == 5
-    assert b'<td>dev.eduid.se</td><td></td><td></td><td>no</td>' in eid
-    assert b'<td>example.org</td><td></td><td></td><td>no</td>' in eid
-    assert b'<td>eduid.se</td><td>BB</td><td>ES-021-T</td><td>yes</td>' in eid
-    assert b'<td>sunet.se</td><td>AA</td><td>ES-020-T</td><td>yes</td>' in eid
+    assert b'<td>dev.eduid.se</td><td></td><td></td><td>no</td><td>any</td>' in eid
+    assert b'<td>example.org</td><td></td><td></td><td>no</td><td>any</td>' in eid
+    assert b'<td>eduid.se</td><td>BB</td><td>ES-021-T</td><td>yes</td><td>faculty, staff</td>' in eid
+    assert b'<td>sunet.se</td><td>AA</td><td>ES-020-T</td><td>yes</td><td>any</td>' in eid
     assert eid.index(b'<td>dev.eduid.se') < eid.index(b'<td>eduid.se') < eid.index(b'<td>sunet.se')
 
 

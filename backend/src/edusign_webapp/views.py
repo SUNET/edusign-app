@@ -326,12 +326,14 @@ def dashboard():
     # from a trailing comma. EID_WHITELIST is shown sorted by scope, like the
     # usage tables; the billing report sorts billed entries by customer id.
     scope_whitelist = sorted(scope for scope in current_app.config['SCOPE_WHITELIST'] if scope)
+    affiliations = current_app.config['EID_AFFILIATIONS']
     eid_whitelist = [
         {
             'scope': scope,
             'customer_id': entry['customer_id'],
             'agreement': entry['agreement'],
             'billed': bool(entry['customer_id']),
+            'affiliations': ', '.join(sorted(affiliations.get(scope, ()))),
         }
         for scope, entry in sorted(whitelist.items())
     ]
