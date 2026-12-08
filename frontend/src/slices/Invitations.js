@@ -170,10 +170,16 @@ export const sendInvites = createAsyncThunk(
       }
     } catch (err) {
       // In case of errors, inform the user, update the app state.
-      const message = args.intl.formatMessage({
-        defaultMessage: "Problem sending invitations to sign, please try again",
-        id: "problem-sending-invitations",
-      });
+      // The backend's message, when it sent one, says why (e.g. the user
+      // may not invite eID signatures); otherwise a generic one.
+      const message =
+        data && data.error && data.message
+          ? data.message
+          : args.intl.formatMessage({
+              defaultMessage:
+                "Problem sending invitations to sign, please try again",
+              id: "problem-sending-invitations",
+            });
       thunkAPI.dispatch(addNotification({ level: "danger", message: message }));
       return thunkAPI.rejectWithValue(null);
     }
@@ -413,10 +419,15 @@ const editInvitesPending = async (values, thunkAPI, intl) => {
     }
   } catch (err) {
     // In case of errors, inform the user, update the app state.
-    const message = intl.formatMessage({
-      defaultMessage: "Problem editing invitation to sign, please try again",
-      id: "problem-editing-invitation",
-    });
+    // The backend's message, when it sent one, says why; otherwise a generic one.
+    const message =
+      data && data.error && data.message
+        ? data.message
+        : intl.formatMessage({
+            defaultMessage:
+              "Problem editing invitation to sign, please try again",
+            id: "problem-editing-invitation",
+          });
     thunkAPI.dispatch(addNotification({ level: "danger", message: message }));
     return thunkAPI.rejectWithValue(null);
   }
