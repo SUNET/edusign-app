@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-23 11:12+0000\n"
+"POT-Creation-Date: 2026-12-08 12:52+0000\n"
 "PO-Revision-Date: 2021-09-20 11:14+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -19,13 +19,13 @@ msgstr ""
 "Generated-By: Babel 2.18.0\n"
 
 #: src/edusign_webapp/api.py:248 src/edusign_webapp/marshal.py:242
-#: src/edusign_webapp/utils.py:288 src/edusign_webapp/validators.py:50
+#: src/edusign_webapp/utils.py:293 src/edusign_webapp/validators.py:50
 #: src/edusign_webapp/validators.py:54 src/edusign_webapp/validators.py:65
 #: src/edusign_webapp/validators.py:76 src/edusign_webapp/validators.py:89
 #: src/edusign_webapp/validators.py:93 src/edusign_webapp/validators.py:107
 #: src/edusign_webapp/validators.py:111 src/edusign_webapp/validators.py:115
-#: src/edusign_webapp/validators.py:126 src/edusign_webapp/views.py:1323
-#: src/edusign_webapp/views.py:1578 src/edusign_webapp/views.py:2018
+#: src/edusign_webapp/validators.py:126 src/edusign_webapp/views.py:1366
+#: src/edusign_webapp/views.py:1621 src/edusign_webapp/views.py:2060
 msgid "There was an error. Please try again, or contact the site administrator."
 msgstr ""
 
@@ -59,251 +59,255 @@ msgstr "The document has an AcroForm and there was a problem flattening it."
 msgid "pdf-contains-encryption-dictionary"
 msgstr "The document contains an encryption dictionary."
 
-#: src/edusign_webapp/utils.py:330 src/edusign_webapp/views.py:1151
+#: src/edusign_webapp/utils.py:335 src/edusign_webapp/views.py:1198
 msgid "None"
 msgstr ""
 
-#: src/edusign_webapp/utils.py:331 src/edusign_webapp/views.py:1152
+#: src/edusign_webapp/utils.py:336 src/edusign_webapp/views.py:1199
 msgid "Low"
 msgstr ""
 
-#: src/edusign_webapp/utils.py:332 src/edusign_webapp/views.py:1153
+#: src/edusign_webapp/utils.py:337 src/edusign_webapp/views.py:1200
 msgid "Medium"
 msgstr ""
 
-#: src/edusign_webapp/utils.py:333 src/edusign_webapp/views.py:1154
+#: src/edusign_webapp/utils.py:338 src/edusign_webapp/views.py:1201
 msgid "High"
 msgstr ""
 
-#: src/edusign_webapp/utils.py:346
+#: src/edusign_webapp/utils.py:357
 msgid "You do not fullfil required assurance level for your user account"
 msgstr ""
 
-#: src/edusign_webapp/views.py:831 src/edusign_webapp/views.py:895
-#: src/edusign_webapp/views.py:957
+#: src/edusign_webapp/views.py:864 src/edusign_webapp/views.py:928
+#: src/edusign_webapp/views.py:990
 msgid "Back"
 msgstr ""
 
-#: src/edusign_webapp/views.py:845 src/edusign_webapp/views.py:905
-#: src/edusign_webapp/views.py:967
+#: src/edusign_webapp/views.py:878 src/edusign_webapp/views.py:938
+#: src/edusign_webapp/views.py:1000
 msgid "Missing information"
 msgstr ""
 
-#: src/edusign_webapp/views.py:847 src/edusign_webapp/views.py:907
-#: src/edusign_webapp/views.py:969
+#: src/edusign_webapp/views.py:880 src/edusign_webapp/views.py:940
+#: src/edusign_webapp/views.py:1002
 msgid ""
 "Your organization did not provide the correct information during login. "
 "Please contact your IT-support for assistance."
 msgstr ""
 
-#: src/edusign_webapp/views.py:852 src/edusign_webapp/views.py:912
-#: src/edusign_webapp/views.py:974
+#: src/edusign_webapp/views.py:885 src/edusign_webapp/views.py:945
+#: src/edusign_webapp/views.py:1007
 msgid "Missing displayName"
 msgstr ""
 
-#: src/edusign_webapp/views.py:854 src/edusign_webapp/views.py:914
-#: src/edusign_webapp/views.py:976
+#: src/edusign_webapp/views.py:887 src/edusign_webapp/views.py:947
+#: src/edusign_webapp/views.py:1009
 msgid ""
 "Your should add your name to your account at your organization. Please "
 "contact your IT-support for assistance."
 msgstr ""
 
-#: src/edusign_webapp/views.py:919 src/edusign_webapp/views.py:981
+#: src/edusign_webapp/views.py:952 src/edusign_webapp/views.py:1014
 msgid "Unknown invitation"
 msgstr ""
 
-#: src/edusign_webapp/views.py:920 src/edusign_webapp/views.py:982
+#: src/edusign_webapp/views.py:953 src/edusign_webapp/views.py:1015
 msgid "Your identity does not seem to coincide with the invited identity."
 msgstr ""
 
-#: src/edusign_webapp/views.py:924 src/edusign_webapp/views.py:986
+#: src/edusign_webapp/views.py:957 src/edusign_webapp/views.py:1019
 msgid "Duplicate invitation"
 msgstr ""
 
-#: src/edusign_webapp/views.py:925 src/edusign_webapp/views.py:987
+#: src/edusign_webapp/views.py:958 src/edusign_webapp/views.py:1020
 msgid "You seem to have loaded another invitation to sign the same document."
 msgstr ""
 
-#: src/edusign_webapp/views.py:1214 src/edusign_webapp/views.py:1295
-#: src/edusign_webapp/views.py:1527 src/edusign_webapp/views.py:2105
+#: src/edusign_webapp/views.py:1257 src/edusign_webapp/views.py:1338
+#: src/edusign_webapp/views.py:1570 src/edusign_webapp/views.py:2147
 msgid "Unauthorized"
 msgstr ""
 
-#: src/edusign_webapp/views.py:1316 src/edusign_webapp/views.py:1571
+#: src/edusign_webapp/views.py:1359 src/edusign_webapp/views.py:1614
 msgid "There was an error signing docs: unsupported MIME type."
 msgstr ""
 
-#: src/edusign_webapp/views.py:1365
+#: src/edusign_webapp/views.py:1408
 msgid ""
 "Document is being signed by another user, please try again in a few "
 "minutes."
 msgstr ""
 
-#: src/edusign_webapp/views.py:1375
+#: src/edusign_webapp/views.py:1418
 #, python-format
 msgid "There doesn't seem to be an invitation for you to sign \"%(docname)s\"."
 msgstr ""
 
-#: src/edusign_webapp/views.py:1391
+#: src/edusign_webapp/views.py:1434
 #, python-format
 msgid ""
 "The email %(email)s invited to sign \"%(docname)s\" does not coincide "
 "with yours."
 msgstr ""
 
-#: src/edusign_webapp/views.py:1430 src/edusign_webapp/views.py:1460
+#: src/edusign_webapp/views.py:1473 src/edusign_webapp/views.py:1503
 msgid ""
 "Problem preparing document for signing. Please try again, or contact the "
 "site administrator."
 msgstr ""
 
-#: src/edusign_webapp/views.py:1744
+#: src/edusign_webapp/views.py:1787
 #, python-format
 msgid "%(name)s signed '%(docname)s'"
 msgstr ""
 
-#: src/edusign_webapp/views.py:1794 src/edusign_webapp/views.py:2706
+#: src/edusign_webapp/views.py:1837 src/edusign_webapp/views.py:2742
 #, python-format
 msgid "\"%(docname)s\" is now signed"
 msgstr ""
 
-#: src/edusign_webapp/views.py:1874 src/edusign_webapp/views.py:2192
+#: src/edusign_webapp/views.py:1917 src/edusign_webapp/views.py:2234
 #, python-format
 msgid "You have been invited to sign \"%(document_name)s\""
 msgstr ""
 
-#: src/edusign_webapp/views.py:2027 src/edusign_webapp/views.py:2032
+#: src/edusign_webapp/views.py:2069 src/edusign_webapp/views.py:2074
 msgid "Could not provide the requested level of assurance."
 msgstr ""
 
-#: src/edusign_webapp/views.py:2112
+#: src/edusign_webapp/views.py:2154
 #, python-format
 msgid "You cannot invite as %(owner)s"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2140
+#: src/edusign_webapp/views.py:2158 src/edusign_webapp/views.py:2390
+msgid "You are not allowed to invite signatures with Swedish eID"
+msgstr ""
+
+#: src/edusign_webapp/views.py:2185
 msgid "Problem creating invitation to sign, please try again"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2171
+#: src/edusign_webapp/views.py:2206
 msgid "There was a problem and the invitation email(s) were not sent"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2173
+#: src/edusign_webapp/views.py:2208
 msgid "Success sending invitations to sign"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2247
+#: src/edusign_webapp/views.py:2290
 msgid "Problem finding the users pending to sign invitations"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2251
+#: src/edusign_webapp/views.py:2294
 msgid "Problem finding the users pending to sign"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2255
+#: src/edusign_webapp/views.py:2298
 msgid "Could not find the document"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2280
+#: src/edusign_webapp/views.py:2314
 #, python-format
 msgid "A reminder to sign '%(document_name)s'"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2306
+#: src/edusign_webapp/views.py:2343
 msgid "Problem sending the email, please try again"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2308
+#: src/edusign_webapp/views.py:2345
 msgid "Success sending reminder email to pending users"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2352
+#: src/edusign_webapp/views.py:2396
 #, python-format
 msgid "Success editing invitation to sign '%(docname)s'"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2355
+#: src/edusign_webapp/views.py:2399
 msgid "Problem editing the invitations"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2376 src/edusign_webapp/views.py:2402
-#: src/edusign_webapp/views.py:2415 src/edusign_webapp/views.py:2447
-#: src/edusign_webapp/views.py:2454 src/edusign_webapp/views.py:2468
+#: src/edusign_webapp/views.py:2420 src/edusign_webapp/views.py:2443
+#: src/edusign_webapp/views.py:2456 src/edusign_webapp/views.py:2483
+#: src/edusign_webapp/views.py:2490 src/edusign_webapp/views.py:2504
 #, python-format
 msgid "Some users may not have been notified of the changes for '%(docname)s'"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2494 src/edusign_webapp/views.py:2513
-#: src/edusign_webapp/views.py:2517
+#: src/edusign_webapp/views.py:2530 src/edusign_webapp/views.py:2549
+#: src/edusign_webapp/views.py:2553
 msgid "Problem removing the invitation, please try again"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2533
+#: src/edusign_webapp/views.py:2569
 msgid "Success removing invitation to sign"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2539
+#: src/edusign_webapp/views.py:2575
 msgid "Some users may have not been informed of the cancellation"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2554
+#: src/edusign_webapp/views.py:2590
 #, python-format
 msgid "Cancellation of invitation to sign '%(document_name)s'"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2648 src/edusign_webapp/views.py:2656
-#: src/edusign_webapp/views.py:2660 src/edusign_webapp/views.py:2741
-#: src/edusign_webapp/views.py:2750 src/edusign_webapp/views.py:2754
-#: src/edusign_webapp/views.py:2843
+#: src/edusign_webapp/views.py:2684 src/edusign_webapp/views.py:2692
+#: src/edusign_webapp/views.py:2696 src/edusign_webapp/views.py:2777
+#: src/edusign_webapp/views.py:2786 src/edusign_webapp/views.py:2790
+#: src/edusign_webapp/views.py:2878
 msgid "Cannot find the document being signed"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2827
+#: src/edusign_webapp/views.py:2862
 #, python-format
 msgid "%(name)s declined to sign '%(docname)s'"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2886
+#: src/edusign_webapp/views.py:2921
 msgid "Problem declining signature, please try again"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2905
+#: src/edusign_webapp/views.py:2940
 msgid "Success declining signature"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2924
+#: src/edusign_webapp/views.py:2959
 #, python-format
 msgid "%(name)s has delegated signature of \"%(docname)s\" to you"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2959
+#: src/edusign_webapp/views.py:2994
 msgid "There was a problem delegating the invitation"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2974
+#: src/edusign_webapp/views.py:3009
 msgid "Success delegating signature"
 msgstr ""
 
-#: src/edusign_webapp/views.py:2990
+#: src/edusign_webapp/views.py:3025
 msgid "Problem filling in form in PDF, please try again"
 msgstr ""
 
-#: src/edusign_webapp/views.py:3005
+#: src/edusign_webapp/views.py:3040
 msgid ""
 "The document is being signed by an invitee, please try again in a few "
 "minutes"
 msgstr ""
 
-#: src/edusign_webapp/views.py:3008
+#: src/edusign_webapp/views.py:3043
 msgid "Success locking document"
 msgstr ""
 
-#: src/edusign_webapp/views.py:3023
+#: src/edusign_webapp/views.py:3058
 msgid "There was a problem unlocking the document"
 msgstr ""
 
-#: src/edusign_webapp/views.py:3026
+#: src/edusign_webapp/views.py:3061
 msgid "Success unlocking document"
 msgstr ""
 
@@ -312,7 +316,7 @@ msgid "Frequently Asked Questions"
 msgstr ""
 
 #: src/edusign_webapp/templates/about.jinja2:12
-#: src/edusign_webapp/templates/admin-dashboard.jinja2:150
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:182
 msgid "Home"
 msgstr ""
 
@@ -359,68 +363,109 @@ msgstr ""
 msgid "No documents"
 msgstr ""
 
-#: src/edusign_webapp/templates/admin-dashboard.jinja2:42
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:38
+msgid "Scopes allowed to sign"
+msgstr ""
+
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:41
+msgid "Scope"
+msgstr ""
+
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:50
+msgid "Institutions allowed eID signatures"
+msgstr ""
+
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:53
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:74
 msgid "Organization"
 msgstr ""
 
-#: src/edusign_webapp/templates/admin-dashboard.jinja2:43
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:54
+msgid "Customer id"
+msgstr ""
+
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:55
+msgid "Agreement number"
+msgstr ""
+
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:56
+msgid "Billed"
+msgstr ""
+
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:57
+msgid "Allowed affiliations"
+msgstr ""
+
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:64
+msgid "yes"
+msgstr ""
+
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:64
+msgid "no"
+msgstr ""
+
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:65
+msgid "any"
+msgstr ""
+
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:75
 msgid "BankID"
 msgstr ""
 
-#: src/edusign_webapp/templates/admin-dashboard.jinja2:44
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:76
 msgid "Freja+"
 msgstr ""
 
-#: src/edusign_webapp/templates/admin-dashboard.jinja2:45
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:77
 msgid "Total"
 msgstr ""
 
-#: src/edusign_webapp/templates/admin-dashboard.jinja2:46
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:78
 msgid "within quota"
 msgstr ""
 
-#: src/edusign_webapp/templates/admin-dashboard.jinja2:47
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:79
 msgid "over quota"
 msgstr ""
 
-#: src/edusign_webapp/templates/admin-dashboard.jinja2:67
-#: src/edusign_webapp/templates/admin-dashboard.jinja2:144
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:99
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:176
 msgid "No signatures"
 msgstr ""
 
-#: src/edusign_webapp/templates/admin-dashboard.jinja2:78
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:110
 msgid "Download eID usage report"
 msgstr ""
 
-#: src/edusign_webapp/templates/admin-dashboard.jinja2:84
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:116
 msgid "Year"
 msgstr ""
 
-#: src/edusign_webapp/templates/admin-dashboard.jinja2:90
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:122
 msgid "Month"
 msgstr ""
 
-#: src/edusign_webapp/templates/admin-dashboard.jinja2:98
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:130
 msgid "Generate"
 msgstr ""
 
-#: src/edusign_webapp/templates/admin-dashboard.jinja2:100
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:132
 msgid "Send to Nextcloud"
 msgstr ""
 
-#: src/edusign_webapp/templates/admin-dashboard.jinja2:102
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:134
 msgid "Cancel"
 msgstr ""
 
-#: src/edusign_webapp/templates/admin-dashboard.jinja2:107
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:139
 msgid "BankID and Freja logins and signatures this month"
 msgstr ""
 
-#: src/edusign_webapp/templates/admin-dashboard.jinja2:110
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:142
 msgid "BankID and Freja logins and signatures last month"
 msgstr ""
 
-#: src/edusign_webapp/templates/admin-dashboard.jinja2:113
+#: src/edusign_webapp/templates/admin-dashboard.jinja2:145
 msgid "BankID and Freja logins and signatures per month"
 msgstr ""
 
