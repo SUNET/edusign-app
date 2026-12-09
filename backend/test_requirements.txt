@@ -11,7 +11,7 @@ moto[s3]==5.1.1
 click==8.1.8
 charset_normalizer==3.4.1
 Jinja2==3.1.6
-idna==3.10
+idna==3.15
 cffi==1.17.1
 setuptools_rust==1.10.2
 certifi==2025.1.31
