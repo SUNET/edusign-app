@@ -78,7 +78,7 @@
     "karma-sourcemap-loader": "^0.4.0",
     "karma-webpack": "^5.0.1",
     "mocha": "^10.3.0",
-    "nyc": "^15.1.0",
+    "nyc": "^18.0.0",
     "parcel": "^2.12.0",
     "path": "^0.12.7",
     "postcss-loader": "^8.1.1",
