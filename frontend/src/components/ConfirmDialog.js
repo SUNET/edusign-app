@@ -1,74 +1,70 @@
-import React, { Component } from "react";
+import React from "react";
 import PropTypes from "prop-types";
 import Modal from "react-bootstrap/Modal";
 import { FormattedMessage } from "react-intl";
-import { injectIntl } from "init-app/intl";
-
 import Button from "components/Button";
-
 import "styles/ConfirmDialog.scss";
+import { useAppDispatch, useAppSelector } from "init-app/hooks";
+import { closeConfirmation } from "slices/ConfirmDialog";
+import { unsetSpinning } from "slices/Button";
+import { unsetActiveId } from "slices/Overlay";
 
-class ConfirmDialog extends Component {
-  handleConfirm(props) {
-    return async () => {
-      await props.confirm();
-      props.closeConfirm();
-    };
-  }
+function ConfirmDialog(props) {
+  const show = useAppSelector((state) =>
+    Boolean(state.confirm[props.confirmId]),
+  );
+  const dispatch = useAppDispatch();
 
-  render() {
-    return (
-      <div
-        id={this.props.confirmId}
-        tabIndex="-1"
-        role="dialog"
-        aria-hidden="true"
-        data-backdrop="true"
-      >
-        <Modal show={this.props.show} onHide={this.props.closeConfirm}>
-          <Modal.Header>{this.props.title}</Modal.Header>
-          <Modal.Body>
-            <div>
-              <p>{this.props.mainText}</p>
-            </div>
-          </Modal.Body>
-          <Modal.Footer>
-            <div className="confirm-buttons">
-              <Button
-                id={this.props.confirmId + "-cancel-button"}
-                variant="outline-secondary"
-                size="lg"
-                onClick={this.props.closeConfirm}
-              >
-                <FormattedMessage defaultMessage="Cancel" key="cancel-button" />
-              </Button>
-              <Button
-                id={this.props.confirmId + "-confirm-button"}
-                disabling={true}
-                variant="primary"
-                size="lg"
-                onClick={this.handleConfirm(this.props)}
-              >
-                <FormattedMessage
-                  defaultMessage="Confirm"
-                  key="confirm-dialog-confirm"
-                />
-              </Button>
-            </div>
-          </Modal.Footer>
-        </Modal>
-      </div>
-    );
-  }
+  const handleConfirm = async () => {
+    await props.confirm();
+    closeConfirm();
+  };
+
+  const closeConfirm = () => {
+    dispatch(closeConfirmation(props.confirmId));
+    dispatch(unsetSpinning());
+    dispatch(unsetActiveId());
+  };
+
+  return (
+    <Modal show={show} onHide={closeConfirm} id={props.confirmId}>
+      <Modal.Header>{props.title}</Modal.Header>
+      <Modal.Body>
+        <p>{props.mainText}</p>
+      </Modal.Body>
+      <Modal.Footer>
+        <div className="confirm-buttons">
+          <Button
+            id={props.confirmId + "-cancel-button"}
+            variant="outline-secondary"
+            size="lg"
+            onClick={closeConfirm}
+          >
+            <FormattedMessage defaultMessage="Cancel" key="cancel-button" />
+          </Button>
+          <Button
+            id={props.confirmId + "-confirm-button"}
+            disabling={true}
+            variant="primary"
+            size="lg"
+            onClick={handleConfirm}
+          >
+            <FormattedMessage
+              defaultMessage="Confirm"
+              key="confirm-dialog-confirm"
+            />
+          </Button>
+        </div>
+      </Modal.Footer>
+    </Modal>
+  );
 }
 
 ConfirmDialog.propTypes = {
-  show: PropTypes.bool,
-  confirmId: PropTypes.string,
-  title: PropTypes.string,
-  mainText: PropTypes.string,
-  closeConfirm: PropTypes.func,
-  confirm: PropTypes.func,
+  confirmId: PropTypes.string.isRequired,
+  title: PropTypes.node,
+  mainText: PropTypes.node,
+  confirm: PropTypes.func.isRequired,
 };
 
-export default injectIntl(ConfirmDialog);
+export default ConfirmDialog;
