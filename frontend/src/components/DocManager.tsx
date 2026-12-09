@@ -7,7 +7,7 @@ import XMLPreviewContainer from "containers/XMLPreview";
 import InviteFormContainer from "containers/InviteForm";
 import OwnedContainer from "containers/Owned";
 import Invited from "components/Invited";
-import ConfirmDialogContainer from "containers/ConfirmDialog";
+import ConfirmDialog from "components/ConfirmDialog";
 import DocumentLocal from "components/DocumentLocal";
 import DocumentTemplate from "components/DocumentTemplate";
 import DocumentOwned from "components/DocumentOwned";
@@ -312,7 +312,7 @@ function DocManager(props: Readonly<DocManagerProps>) {
                 return (
                   <React.Fragment key={doc.name}>
                     <DocumentTemplate key={doc.name} doc={doc} {...props} />
-                    <ConfirmDialogContainer
+                    <ConfirmDialog
                       confirmId={"confirm-remove-" + doc.name}
                       title={intl.formatMessage({
                         defaultMessage: "Confirm Removal of template",
@@ -384,7 +384,7 @@ function DocManager(props: Readonly<DocManagerProps>) {
                     docRepr = (
                       <>
                         {_docRepr}
-                        <ConfirmDialogContainer
+                        <ConfirmDialog
                           confirmId={"confirm-remove-" + doc.name}
                           title={intl.formatMessage({
                             defaultMessage:
@@ -407,7 +407,7 @@ function DocManager(props: Readonly<DocManagerProps>) {
                   docRepr = (
                     <>
                       <DocumentLocal key={doc.name} doc={doc} {...props} />
-                      <ConfirmDialogContainer
+                      <ConfirmDialog
                         confirmId={"confirm-remove-" + doc.name}
                         title={intl.formatMessage({
                           defaultMessage: "Confirm Removal of document",

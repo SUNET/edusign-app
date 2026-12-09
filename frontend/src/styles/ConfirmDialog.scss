@@ -4,13 +4,14 @@ div.modal-header {
   font-size: 1.3rem;
 }
 
-div.confirm-buttons {
+div.buttons-center {
   width: 100%;
   display: flex;
-  justify-content: space-around;
+  justify-content: center;
 
   button {
-    flex: none;
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
   }
 }
 

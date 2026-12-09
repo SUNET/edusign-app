@@ -5,7 +5,7 @@ import { injectIntl } from "init-app/intl";
 import DocPreview from "components/DocPreview";
 import XMLPreviewContainer from "containers/XMLPreview";
 import ReInviteFormContainer from "containers/ReInviteForm";
-import ConfirmDialogContainer from "containers/ConfirmDialog";
+import ConfirmDialog from "components/ConfirmDialog";
 import DocumentOwned from "components/DocumentOwned";
 
 import "styles/Invitation.scss";
@@ -37,7 +37,7 @@ class Owned extends Component {
               {doc.state === "incomplete" && (
                 <ReInviteFormContainer doc={doc} />
               )}
-              <ConfirmDialogContainer
+              <ConfirmDialog
                 confirmId={"confirm-remove-" + doc.name}
                 title={this.props.intl.formatMessage({
                   defaultMessage: "Confirm Removal of invitation",
