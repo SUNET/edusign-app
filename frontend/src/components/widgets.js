@@ -6,7 +6,7 @@ import { Field } from "formik";
 import Button from "components/Button";
 import { humanFileSize, getCreationDate } from "components/utils";
 import LittleSpinner from "components/LittleSpinner";
-import ConfirmDialogContainer from "containers/ConfirmDialog";
+import ConfirmDialog from "components/ConfirmDialog";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faTrashCan,
@@ -593,7 +593,7 @@ export const buttonClearPersonal = (
           <FontAwesomeIcon icon={faTrashCan} />
         </Button>
       </ESTooltip>
-      <ConfirmDialogContainer
+      <ConfirmDialog
         confirmId="confirm-clear-session"
         title={intl.formatMessage({
           defaultMessage: "Confirm Clear List",

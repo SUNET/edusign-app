@@ -33,7 +33,7 @@ function ConfirmDialog(props) {
         <p>{props.mainText}</p>
       </Modal.Body>
       <Modal.Footer>
-        <div className="confirm-buttons">
+        <div className="buttons-center">
           <Button
             id={props.confirmId + "-cancel-button"}
             variant="outline-secondary"
