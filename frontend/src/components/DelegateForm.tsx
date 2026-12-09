@@ -1,7 +1,6 @@
 import React from "react";
-import PropTypes from "prop-types";
 import Modal from "react-bootstrap/Modal";
-import Button from "components/Button";
+import ESButton from "components/Button";
 import BForm from "react-bootstrap/Form";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import { FormattedMessage, useIntl } from "react-intl";
@@ -28,7 +27,6 @@ interface DelegateFormProps {
     invite_key: string;
     delegating: boolean;
   };
-  handleClose: (key: string) => void;
 }
 
 const initialValues = (
@@ -43,34 +41,28 @@ const initialValues = (
 
 const validateEmail =
   (mail?: string, mail_aliases?: string[]) => (value: string) => {
-    return (value: string) => {
-      let error;
+    let error;
 
-      if (!value) {
-        error = (
-          <FormattedMessage defaultMessage="Required" key="required-field" />
-        );
-      } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value)) {
-        error = (
-          <FormattedMessage
-            defaultMessage="Invalid email"
-            key="invalid-email"
-          />
-        );
-      } else if (
-        value.toLowerCase() === mail ||
-        (mail_aliases !== undefined &&
-          mail_aliases.includes(value.toLowerCase()))
-      ) {
-        error = (
-          <FormattedMessage
-            defaultMessage="Do not invite yourself"
-            key="do-no-invite-yourself"
-          />
-        );
-      }
-      return error;
-    };
+    if (!value) {
+      error = (
+        <FormattedMessage defaultMessage="Required" key="required-field" />
+      );
+    } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value)) {
+      error = (
+        <FormattedMessage defaultMessage="Invalid email" key="invalid-email" />
+      );
+    } else if (
+      value.toLowerCase() === mail ||
+      mail_aliases?.includes(value.toLowerCase())
+    ) {
+      error = (
+        <FormattedMessage
+          defaultMessage="Do not invite yourself"
+          key="do-no-invite-yourself"
+        />
+      );
+    }
+    return error;
   };
 
 function DelegateForm(props: DelegateFormProps) {
@@ -80,13 +72,14 @@ function DelegateForm(props: DelegateFormProps) {
   );
   const dispatch = useAppDispatch();
   const intl = useIntl();
+  const Button = ESButton as React.ComponentType<any>;
 
   const handleSubmit = async (values: DelegationValues) => {
     await dispatch(delegateSignature({ values: values, intl: intl }));
-    dispatch(unsetSpinning());
-    dispatch(enablePolling());
-    dispatch(unsetActiveId(undefined));
-    dispatch(stopDelegating());
+    // dispatch(unsetSpinning());
+    // dispatch(enablePolling());
+    // dispatch(unsetActiveId(undefined));
+    // dispatch(stopDelegating());
   };
 
   const handleClose = (key: string) => {
@@ -108,7 +101,7 @@ function DelegateForm(props: DelegateFormProps) {
       {(fprops) => (
         <Modal
           show={props.doc.delegating}
-          onHide={props.handleClose(props.doc.key)}
+          onHide={() => handleClose(props.doc.key)}
         >
           <Form data-testid={"delegate-form-" + props.doc.name}>
             <Field
@@ -210,7 +203,7 @@ function DelegateForm(props: DelegateFormProps) {
                 <Button
                   variant="outline-secondary"
                   size="lg"
-                  onClick={props.handleClose(props.doc.key)}
+                  onClick={() => handleClose(props.doc.key)}
                   id={"button-cancel-delegating-" + props.doc.name}
                 >
                   <FormattedMessage
@@ -250,13 +243,5 @@ function DelegateForm(props: DelegateFormProps) {
     </Formik>
   );
 }
-
-DelegateForm.propTypes = {
-  show: PropTypes.bool,
-  size: PropTypes.string,
-  doc: PropTypes.object,
-  handleClose: PropTypes.func,
-  handleSubmit: PropTypes.func,
-};
 
 export default DelegateForm;
