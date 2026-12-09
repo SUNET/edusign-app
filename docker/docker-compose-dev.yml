@@ -42,6 +42,8 @@ services:
       - "EDUSIGN_API_BASE_URL=http://fakeapi:8080/v1/"
       - "VALIDATOR_API_BASE_URL=http://fakeapi:8080/"
       #- "USER_BLACKLIST=kujih-bakik@eduid.se"
+      # restricts eID invitations to /sign/ (staff); /sign2/ is a student
+      #- "EID_AFFILIATIONS=eduid.se:staff"
     depends_on:
       - fakeapi
 
