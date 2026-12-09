@@ -1,29 +1,40 @@
 import React from "react";
-import PropTypes from "prop-types";
 import Modal from "react-bootstrap/Modal";
 import { FormattedMessage } from "react-intl";
-import Button from "components/Button";
+import ESButton from "components/Button";
 import "styles/ConfirmDialog.scss";
 import { useAppDispatch, useAppSelector } from "init-app/hooks";
 import { closeConfirmation } from "slices/ConfirmDialog";
 import { unsetSpinning } from "slices/Button";
 import { unsetActiveId } from "slices/Overlay";
 
-function ConfirmDialog(props) {
+const Button = ESButton as React.ComponentType<any>;
+
+interface ConfirmDialogProps {
+  confirmId: string;
+  title: React.ReactNode;
+  mainText: React.ReactNode;
+  confirm: () => unknown;
+}
+
+function ConfirmDialog(props: React.PropsWithChildren<ConfirmDialogProps>) {
   const show = useAppSelector((state) =>
-    Boolean(state.confirm[props.confirmId]),
+    Boolean((state.confirm as Record<string, boolean>)[props.confirmId]),
   );
   const dispatch = useAppDispatch();
 
   const handleConfirm = async () => {
-    await props.confirm();
-    closeConfirm();
+    try {
+      await props.confirm();
+    } finally {
+      closeConfirm();
+    }
   };
 
   const closeConfirm = () => {
     dispatch(closeConfirmation(props.confirmId));
     dispatch(unsetSpinning());
-    dispatch(unsetActiveId());
+    dispatch(unsetActiveId(undefined));
   };
 
   return (
@@ -59,12 +70,5 @@ function ConfirmDialog(props) {
     </Modal>
   );
 }
-
-ConfirmDialog.propTypes = {
-  confirmId: PropTypes.string.isRequired,
-  title: PropTypes.node,
-  mainText: PropTypes.node,
-  confirm: PropTypes.func.isRequired,
-};
 
 export default ConfirmDialog;
