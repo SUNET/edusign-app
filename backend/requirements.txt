@@ -17,6 +17,6 @@ PyYAML==6.0.2
 cryptography==44.0.2
 fakeredis==2.27.0
 signxml==4.0.3
-pygments==2.19.1
+pygments==2.20.0
 chardet==5.2.0
 pdfminer.six==20240706
