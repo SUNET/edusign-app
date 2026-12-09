@@ -3,7 +3,7 @@ import ForcedPreviewContainer from "containers/ForcedPreview";
 import ForcedXMLPreviewContainer from "containers/ForcedXMLPreview";
 import XMLPreviewContainer from "containers/XMLPreview";
 import DocumentInvited from "components/DocumentInvited";
-import DelegateFormContainer from "containers/DelegateForm";
+import DelegateForm from "components/DelegateForm";
 import FastSignatureContainer from "containers/FastSignature";
 import { useAppDispatch, useAppSelector } from "init-app/hooks";
 import { useIntl } from "react-intl";
@@ -216,7 +216,7 @@ function Invited() {
               />
             )}
             {["loaded", "selected"].includes(doc.state) && (
-              <DelegateFormContainer doc={doc} index={doc.name} />
+              <DelegateForm doc={doc} index={doc.name} />
             )}
           </React.Fragment>
         );
