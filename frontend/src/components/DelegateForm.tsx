@@ -174,14 +174,14 @@ function DelegateForm(props: Readonly<DelegateFormProps>) {
                     as={BForm.Control}
                     type="text"
                     validate={validateEmail(mail, mail_aliases)}
-                    isValid={
+                    isValid={Boolean(
                       fprops.touched.delegationEmail &&
-                      !fprops.errors.delegationEmail
-                    }
-                    isInvalid={
+                      !fprops.errors.delegationEmail,
+                    )}
+                    isInvalid={Boolean(
                       fprops.touched.delegationEmail &&
-                      fprops.errors.delegationEmail
-                    }
+                      fprops.errors.delegationEmail,
+                    )}
                   />
                 </BForm.Group>
               </div>
