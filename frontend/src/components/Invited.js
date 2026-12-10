@@ -164,6 +164,7 @@ function Invited() {
   return (
     <>
       {invited.map((doc, index) => {
+        console.log("doc", doc);
         const Preview =
           doc.type === "application/pdf" ? DocPreview : XMLPreviewContainer;
         const ForcedPreview =
