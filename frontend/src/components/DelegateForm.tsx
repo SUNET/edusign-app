@@ -29,6 +29,8 @@ interface DelegateFormProps {
   };
 }
 
+const Button = ESButton as React.ComponentType<any>;
+
 const initialValues = (
   inviteKey: string,
   documentKey: string,
@@ -65,21 +67,16 @@ const validateEmail =
     return error;
   };
 
-function DelegateForm(props: DelegateFormProps) {
+function DelegateForm(props: Readonly<DelegateFormProps>) {
   const mail = useAppSelector((state) => state.main.signer_attributes?.mail);
   const mail_aliases = useAppSelector(
     (state) => state.main.signer_attributes?.mail_aliases,
   );
   const dispatch = useAppDispatch();
   const intl = useIntl();
-  const Button = ESButton as React.ComponentType<any>;
 
   const handleSubmit = async (values: DelegationValues) => {
-    await dispatch(delegateSignature({ values: values, intl: intl }));
-    // dispatch(unsetSpinning());
-    // dispatch(enablePolling());
-    // dispatch(unsetActiveId(undefined));
-    // dispatch(stopDelegating());
+    await dispatch(delegateSignature({ values, intl }));
   };
 
   const handleClose = (key: string) => {
@@ -117,7 +114,7 @@ function DelegateForm(props: DelegateFormProps) {
             <Modal.Header closeButton>
               <Modal.Title>
                 <FormattedMessage
-                  defaultMessage={`Delegate signature of {docName}`}
+                  defaultMessage="Delegate signature of {docName}"
                   key="delegate-form-title"
                   values={{ docName: props.doc.name }}
                 />
@@ -144,15 +141,15 @@ function DelegateForm(props: DelegateFormProps) {
                     placeholder="Jane Doe"
                     as={BForm.Control}
                     type="text"
-                    validate={validateName(props)}
-                    isValid={
+                    validate={validateName()}
+                    isValid={Boolean(
                       fprops.touched.delegationName &&
-                      !fprops.errors.delegationName
-                    }
-                    isInvalid={
+                      !fprops.errors.delegationName,
+                    )}
+                    isInvalid={Boolean(
                       fprops.touched.delegationName &&
-                      fprops.errors.delegationName
-                    }
+                      fprops.errors.delegationName,
+                    )}
                   />
                 </BForm.Group>
               </div>
