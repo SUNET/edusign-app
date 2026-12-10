@@ -2,7 +2,7 @@ import React from "react";
 import PropTypes from "prop-types";
 import Dropdown from "react-bootstrap/Dropdown";
 import { useAppDispatch } from "init-app/hooks";
-import { setSpinning } from "slices/Button";
+import { setSpinning, unsetSpinning } from "slices/Button";
 
 /**
  * @desc Override react-bootstrap's Dropdown.Item
