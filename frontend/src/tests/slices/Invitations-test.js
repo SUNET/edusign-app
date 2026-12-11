@@ -228,7 +228,7 @@ describe("sendInvites thunk", () => {
     store.dispatch(addDocument(localDoc));
     store.dispatch(showForm(localDoc.id));
     fetchMock.post("/sign/create-multi-sign", {
-      message: "dummy error",
+      message: "Problem sending invitations to sign, please try again",
       error: true,
     });
 
@@ -401,7 +401,7 @@ describe("editInvites thunk", () => {
   it("notifies and keeps the invitation when the backend returns an error", async () => {
     const store = await setupStore({ owned_multisign: [ownedDoc()] });
     fetchMock.post("/sign/edit-multi-sign", {
-      message: "dummy error",
+      message: "Problem editing invitation to sign, please try again",
       error: true,
     });
 
