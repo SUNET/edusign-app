@@ -1,6 +1,4 @@
-// @ts-check
 import React from "react";
-import PropTypes from "prop-types";
 import DocPreview from "components/DocPreview";
 import XMLPreviewContainer from "containers/XMLPreview";
 import ReInviteFormContainer from "containers/ReInviteForm";
@@ -38,7 +36,7 @@ function Owned() {
       dispatch(selectOwnedDoc(docKey));
     };
   };
-  const handleSendToSign = (doc) => {
+  const handleSendToSign = (props, doc) => {
     return async () => {
       await dispatch(startSigningDoc({ doc, intl }));
     };
@@ -70,16 +68,16 @@ function Owned() {
       dispatch(askConfirmation(confirmId));
     };
   };
-  const openEditInvitationForm = (doc, props) => {
+  const openEditInvitationForm = (doc) => {
     return async () => {
       await dispatch(poll());
       dispatch(disablePolling());
       dispatch(setActiveId("dummy-help-id"));
-      dispatch(
+      await dispatch(
         showEditInvitationForm({
           key: doc.key,
           form_id: doc.key + "-edit-invitations",
-          intl: props.intl,
+          intl: intl,
         }),
       );
       dispatch(unsetSpinning());
@@ -110,7 +108,7 @@ function Owned() {
     };
   };
 
-  if (owned.length === 0) return "";
+  if (owned.length === 0) return null;
   return (
     <>
       {owned.map((doc, index) => {
