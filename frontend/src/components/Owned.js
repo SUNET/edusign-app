@@ -36,7 +36,7 @@ function Owned() {
       dispatch(selectOwnedDoc(docKey));
     };
   };
-  const handleSendToSign = (props, doc) => {
+  const handleSendToSign = (_props, doc) => {
     return async () => {
       await dispatch(startSigningDoc({ doc, intl }));
     };
