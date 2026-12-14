@@ -55,6 +55,7 @@ from edusign_webapp.utils import (
     compose_message,
     fix_recipients,
     get_authn_context,
+    get_db_setting,
     get_invitations,
     get_previous_signatures,
     get_previous_signatures_xml,
@@ -230,6 +231,26 @@ def _bankid_environ(ssn='8112189876'):
         "HTTP_SHIB_IDENTITY_PROVIDER": 'https://idp',
         "HTTP_SHIB_AUTHNCONTEXT_CLASS": 'dummy',
     }
+
+
+def test_get_db_setting(doc_store_local_sqlite):
+    _, doc_store = doc_store_local_sqlite
+    run.app.extensions['doc_store'] = doc_store
+    with run.app.app_context():
+        assert get_db_setting('home-banner-en') is None
+
+        doc_store.set_setting('home-banner-en', '# Maintenance\n\nTonight at **22:00**', 'markdown')
+        assert get_db_setting('home-banner-en') == '<h1>Maintenance</h1>\n\n<p>Tonight at <strong>22:00</strong></p>\n'
+
+        # an empty text renders to nothing; raw HTML passes through, as in home-<lang>.md
+        doc_store.set_setting('home-banner-en', '', 'markdown')
+        assert get_db_setting('home-banner-en') == ''
+        doc_store.set_setting('home-banner-en', '<b>Hi</b>', 'markdown')
+        assert get_db_setting('home-banner-en') == '<p><b>Hi</b></p>\n'
+
+        # an unknown type gives the raw text
+        doc_store.set_setting('other', 'as is', 'unknown')
+        assert get_db_setting('other') == 'as is'
 
 
 def test_add_attributes_to_session_bankid(doc_store_local_sqlite, sample_doc_1, sample_owner_1):

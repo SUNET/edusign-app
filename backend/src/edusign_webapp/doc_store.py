@@ -629,6 +629,26 @@ class ABCMetadata(metaclass=abc.ABCMeta):
             + number_of_signatures: Number of signatures made on request of the responsible organization
         """
 
+    @abc.abstractmethod
+    def get_setting(self, name: str) -> Optional[Dict[str, Any]]:
+        """
+        Get a setting edited at runtime (admin dashboard)
+
+        :param name: the name of the setting
+        :return: A dict with keys name, value (the raw text) and type (how to
+                 convert it), or None if there is no setting with that name
+        """
+
+    @abc.abstractmethod
+    def set_setting(self, name: str, value: str, setting_type: str):
+        """
+        Store a setting, replacing any previous value and type
+
+        :param name: the name of the setting
+        :param value: the raw text
+        :param setting_type: how the text is converted when read
+        """
+
 
 class DocStore(object):
     """
@@ -1384,3 +1404,23 @@ class DocStore(object):
             + number_of_signatures: Number of signatures made on request of the responsible organization
         """
         return self.metadata.get_signatures_global()
+
+    def get_setting(self, name: str) -> Optional[Dict[str, Any]]:
+        """
+        Get a setting edited at runtime (admin dashboard)
+
+        :param name: the name of the setting
+        :return: A dict with keys name, value (the raw text) and type (how to
+                 convert it), or None if there is no setting with that name
+        """
+        return self.metadata.get_setting(name)
+
+    def set_setting(self, name: str, value: str, setting_type: str):
+        """
+        Store a setting, replacing any previous value and type
+
+        :param name: the name of the setting
+        :param value: the raw text
+        :param setting_type: how the text is converted when read
+        """
+        self.metadata.set_setting(name, value, setting_type)

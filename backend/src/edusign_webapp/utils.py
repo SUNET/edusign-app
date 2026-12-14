@@ -44,6 +44,7 @@ from cryptography import x509
 from flask import current_app, g, request, session
 from flask_babel import gettext
 from flask_mailman import EmailMultiAlternatives
+from flask_misaka import markdown
 from lxml import etree
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
@@ -462,6 +463,30 @@ def get_previous_signatures_xml(document: dict) -> str:
         return '|'.join(prev_signatures)
 
     return ""
+
+
+# Converters from the raw text of a setting to the value the code uses,
+# keyed by the setting's type. markdown renders as the `markdown` Jinja
+# filter does on the home-<lang>.md files: raw HTML passes through.
+SETTING_CONVERTERS = {
+    'markdown': lambda text: str(markdown(text)),
+}
+
+
+def get_db_setting(name: str):
+    """
+    Get the value of a setting edited at runtime (admin dashboard), converted
+    according to its type.
+
+    :param name: the name of the setting
+    :return: the converted value; the raw text for an unknown type; None if
+             there is no setting with that name
+    """
+    setting = current_app.extensions['doc_store'].get_setting(name)
+    if setting is None:
+        return None
+    convert = SETTING_CONVERTERS.get(setting['type'], lambda text: text)
+    return convert(setting['value'])
 
 
 def is_whitelisted(app, eppn: str) -> bool:
