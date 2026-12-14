@@ -5,7 +5,7 @@ import SplashContainer from "components/Splash";
 import Footer from "components/Footer";
 import DnDArea from "components/DnDArea";
 import DocManagerContainer from "containers/DocManager";
-import PollContainer from "containers/Poll";
+import Poll from "components/Poll";
 import UserInfo from "components/UserInfo";
 import { appIsRendered } from "init-app/init-app";
 import Notifications from "components/Notifications";
@@ -58,7 +58,7 @@ function Main() {
         </main>
         <Footer />
       </div>
-      <PollContainer />
+      <Poll />
       <UserInfo />
     </>
   );
