@@ -49,8 +49,18 @@ PRIMARY_KEY_AUTOINCREMENT = "BIGSERIAL PRIMARY KEY"
 # that brings the database to the next version; it runs in one transaction.
 # The version is kept in the database setting `my.version`, set when the
 # database is created. The sqlite counterpart is `sqlite.upgrade`. No postgres
-# database older than version 12 exists, so there are no steps yet.
-UPGRADES: Dict[int, str] = {}
+# database older than version 12 exists, so the steps start there.
+UPGRADES: Dict[int, str] = {
+    # settings edited at runtime from the admin dashboard
+    12: """
+        CREATE TABLE IF NOT EXISTS Settings
+        (
+               name VARCHAR(255) PRIMARY KEY,
+               value TEXT NOT NULL DEFAULT '',
+               type VARCHAR(255) NOT NULL
+        );
+        """,
+}
 
 
 class PostgresqlMD(sql.SqlMD):

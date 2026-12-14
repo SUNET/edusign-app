@@ -246,6 +246,23 @@ def upgrade(db):
         cur.close()
         db.commit()
 
+    if version == 12:
+        # settings edited at runtime from the admin dashboard
+        cur = db.cursor()
+        cur.execute(
+            """
+            CREATE TABLE [Settings]
+            (
+               [name] VARCHAR(255) PRIMARY KEY,
+               [value] TEXT NOT NULL DEFAULT '',
+               [type] VARCHAR(255) NOT NULL
+            );
+            """
+        )
+        cur.execute("PRAGMA user_version = 13;")
+        cur.close()
+        db.commit()
+
 
 def drop_owner_and_locked_by_in_documents(cur):
     cur.execute(

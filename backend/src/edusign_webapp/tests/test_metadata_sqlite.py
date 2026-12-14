@@ -834,6 +834,9 @@ def test_upgrade_from_v0(sqlite_md):
         assert 'alloweid' in invite_columns
         assert invite['alloweid'] == 0
 
+        # v12 -> 13 added the runtime settings
+        assert 'Settings' in tables
+
 
 def test_date_converters():
     from edusign_webapp.document.metadata.sqlite import convert_date, convert_datetime, convert_timestamp
@@ -944,6 +947,21 @@ def test_get_documents_created(sqlite_md, sample_metadata_1, sample_owner_1):
     assert len(created) == 1
     assert created[0]['size'] == 1500000
     assert isinstance(created[0]['created'], float)
+
+
+def test_settings_roundtrip(sqlite_md):
+    _, test_md = sqlite_md
+
+    with run.app.app_context():
+        assert test_md.get_setting('home-banner-en') is None
+        test_md.set_setting('home-banner-en', '# Hello', 'markdown')
+        first = test_md.get_setting('home-banner-en')
+        # a second set replaces the value, the row is not duplicated
+        test_md.set_setting('home-banner-en', '', 'markdown')
+        second = test_md.get_setting('home-banner-en')
+
+    assert first == {'name': 'home-banner-en', 'value': '# Hello', 'type': 'markdown'}
+    assert second == {'name': 'home-banner-en', 'value': '', 'type': 'markdown'}
 
 
 def test_get_documents_created_corrupt(sqlite_md):

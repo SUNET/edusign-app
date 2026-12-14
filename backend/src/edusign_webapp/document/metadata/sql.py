@@ -40,7 +40,7 @@ from flask import Flask, current_app
 
 from edusign_webapp.doc_store import ABCMetadata
 
-CURRENT_DB_VERSION = "12"
+CURRENT_DB_VERSION = "13"
 
 DB_SCHEMA = """
 CREATE TABLE IF NOT EXISTS Documents
@@ -96,6 +96,12 @@ CREATE INDEX IF NOT EXISTS CreatedIX ON Documents (created);
 CREATE INDEX IF NOT EXISTS InviteeEmailIX ON Invites (user_email);
 CREATE INDEX IF NOT EXISTS InvitedIX ON Invites (doc_id);
 CREATE INDEX IF NOT EXISTS SignaturesIX ON PayableSignatures (type, organization);
+CREATE TABLE IF NOT EXISTS Settings
+(
+       name VARCHAR(255) PRIMARY KEY,
+       value TEXT NOT NULL DEFAULT '',
+       type VARCHAR(255) NOT NULL
+);
 """
 
 
@@ -146,6 +152,11 @@ SIGNATURES_QUERY_ALL = "SELECT type, organization, doc_name, owner_eppn, user_ep
 SIGNATURE_EXISTS = "SELECT 1 AS found FROM PayableSignatures WHERE type = ? AND organization = ? AND doc_name = ? AND owner_eppn = ? AND user_eppn = ? AND timestamp = ? LIMIT 1;"
 SIGNATURES_QUERY_GLOBAL = (
     "SELECT organization, type, COUNT(*) AS number_of_signatures FROM PayableSignatures GROUP BY organization, type;"
+)
+SETTING_QUERY = "SELECT name, value, type FROM Settings WHERE name = ?;"
+SETTING_UPSERT = (
+    "INSERT INTO Settings (name, value, type) VALUES (?, ?, ?)"
+    " ON CONFLICT (name) DO UPDATE SET value = excluded.value, type = excluded.type;"
 )
 
 
@@ -1306,3 +1317,29 @@ class SqlMD(ABCMetadata):
             return []
 
         return signatures
+
+    def get_setting(self, name: str) -> Optional[Dict[str, Any]]:
+        """
+        Get a setting edited at runtime (admin dashboard), as a dict with
+        keys name, value (the raw text) and type (how to convert it).
+
+        :param name: the name of the setting
+        :return: the setting, or None if there is none with that name
+        """
+        row = self._db_query(SETTING_QUERY, (name,), one=True)
+        return row if isinstance(row, dict) else None
+
+    def set_setting(self, name: str, value: str, setting_type: str):
+        """
+        Store a setting, replacing any previous value and type.
+
+        :param name: the name of the setting
+        :param value: the raw text
+        :param setting_type: how the text is converted when read
+        """
+        try:
+            self._db_execute(SETTING_UPSERT, (name, value, setting_type))
+            self._db_commit()
+        except Exception as e:
+            self.logger.error(f"Problem storing setting {name}: {e}")
+            raise
