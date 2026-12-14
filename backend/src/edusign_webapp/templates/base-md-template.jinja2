@@ -124,7 +124,24 @@ footer {
     margin-right: 2rem;
     margin-left: 2rem;
   }
+  #home-banner {
+    margin-right: 2rem;
+    margin-left: 2rem;
+  }
 }
+  #home-banner {
+    margin: 1rem auto;
+    padding: 0.5rem 1rem;
+    border: 1px solid #e0c060;
+    border-radius: 4px;
+    background-color: #fff8e0;
+  }
+  #home-banner > :first-child {
+    margin-top: 0;
+  }
+  #home-banner > :last-child {
+    margin-bottom: 0;
+  }
     </style>
     {% block script %}{% endblock %}
     <style type="text/css" src="/assets/custom.css"></style>
@@ -143,6 +160,9 @@ footer {
             </a>
           </div>
         </header>
+        {% if banner %}
+        <div id="home-banner">{{ banner | safe }}</div>
+        {% endif %}
         <section id="body">
           {% block body %}{% endblock %}
         </section>

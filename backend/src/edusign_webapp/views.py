@@ -81,6 +81,7 @@ from edusign_webapp.utils import (
     WrongSSN,
     add_attributes_to_session,
     add_attributes_to_session_bankid_freja,
+    get_db_setting,
     get_invitations,
     get_previous_signatures,
     get_previous_signatures_xml,
@@ -701,6 +702,7 @@ def get_home():
     company_link = current_app.config['COMPANY_LINK']
     context = {
         'body': body,
+        'banner': get_db_setting(f'home-banner-{current_lang}'),
         'login_initiator': f'{base_url}/Shibboleth.sso/Login?target=/sign',
         'current_lang': current_lang,
         'langs': current_app.config['SUPPORTED_LANGUAGES'],
@@ -757,6 +759,7 @@ def get_home_eid(invite_key: str):
     login_initiator_freja = f"{base_url}/Shibboleth.sso/Login/Freja?target={target_freja}&entityID={freja_entity_id}"
     context = {
         'body': body,
+        'banner': get_db_setting(f'home-banner-{current_lang}'),
         'login_initiator': login_initiator,
         'current_lang': current_lang,
         'langs': current_app.config['SUPPORTED_LANGUAGES'],

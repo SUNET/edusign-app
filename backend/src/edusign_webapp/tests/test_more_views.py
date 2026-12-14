@@ -113,6 +113,33 @@ def test_home_eid(client):
     assert b'Shibboleth.sso/Login/Freja' in response.data
 
 
+def _set_banner(client, lang, text):
+    with client.application.app_context():
+        client.application.extensions['doc_store'].set_setting(f'home-banner-{lang}', text, 'markdown')
+
+
+def test_home_banner(client):
+    # no banner stored: no banner element on either home page
+    assert b'id="home-banner"' not in client.get('/').data
+    assert b'id="home-banner"' not in client.get(f'/home-eid/{uuid.uuid4()}').data
+
+    # the banner of the page's language, rendered from markdown, on both pages
+    _set_banner(client, 'en', 'Maintenance **tonight**')
+    _set_banner(client, 'sv', 'Underhåll **ikväll**')
+    expected_en = b'<div id="home-banner"><p>Maintenance <strong>tonight</strong></p>\n</div>'
+    assert expected_en in client.get('/').data
+    assert expected_en in client.get(f'/home-eid/{uuid.uuid4()}').data
+    client.set_cookie('lang', 'sv', domain='test.localhost')
+    assert '<p>Underhåll <strong>ikväll</strong></p>'.encode() in client.get('/').data
+    client.delete_cookie('lang', domain='test.localhost')
+
+    # an empty text removes the banner; the faq page never shows one
+    _set_banner(client, 'en', '')
+    assert b'id="home-banner"' not in client.get('/').data
+    _set_banner(client, 'en', 'Back')
+    assert b'id="home-banner"' not in client.get('/faq').data
+
+
 def test_faq(client):
     response = client.get('/faq')
     assert response.status == '200 OK'
