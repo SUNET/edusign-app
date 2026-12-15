@@ -1,18 +1,18 @@
 import React, { useMemo, useState } from "react";
-import PropTypes from "prop-types";
-import { FormattedMessage, useIntl } from "react-intl";
-import BButton from "react-bootstrap/Button";
-import Button from "components/Button";
+import { FormattedMessage, IntlShape, useIntl } from "react-intl";
+import ButtonJs from "components/Button";
 import Modal from "react-bootstrap/Modal";
 import { Document, Page } from "react-pdf";
 import { ESTooltip } from "containers/Overlay";
-
 import Pagination from "components/Pagination";
 import { docToFile } from "components/utils";
-
 import "styles/DocPreview.scss";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import { useAppSelector } from "init-app/hooks";
+
+// TODO: Temporary workaround. components/Button is still JS, so TS cannot
+// infer its props. Remove this cast once Button is converted to TypeScript.
+const Button = ButtonJs as React.ComponentType<any>;
 
 const documentOptions = {
   cMapUrl: "/js/cmaps/",
@@ -20,31 +20,38 @@ const documentOptions = {
   enableXfa: true,
 };
 
+interface ForcedPreviewProps {
+  doc: any;
+  index: number;
+  handleClose: (docName: string) => () => void;
+  handleConfirm: (doc: any) => () => void;
+  handleUnConfirm: (args: { doc: any; intl: IntlShape }) => () => void;
+}
+
 /**
  * @desc To show a modal dialog with a paginated view of a PDF, using PDF.js.
  * @component
  */
-function ForcedPreview(props) {
+function ForcedPreview(props: Readonly<ForcedPreviewProps>) {
   const docFile = useMemo(() => docToFile(props.doc), [props.doc]);
-  const [numPages, setNumPages] = useState(null);
+  const [numPages, setNumPages] = useState<number | null>(null);
   const [pageNumber, setPageNumber] = useState(1);
   const [readyToConfirm, setReadyToConfirm] = useState(false);
-  const width = useAppSelector(() => state.main.width);
+  const width = useAppSelector((state) => state.main.width);
   const using_bankid = useAppSelector(
-    () => state.main.signer_attributes.using_bankid,
+    (state) => state.main?.signer_attributes?.using_bankid,
   );
   const using_freja = useAppSelector(
-    () => state.main.signer_attributes.using_freja,
+    (state) => state.main?.signer_attributes?.using_freja,
   );
-
   const intl = useIntl();
 
-  function onDocumentLoadSuccess({ numPages }) {
+  function onDocumentLoadSuccess({ numPages }: { numPages: number }) {
     if (numPages === 1) setReadyToConfirm(true);
     setNumPages(numPages);
   }
 
-  function changePage(offset) {
+  function changePage(offset: number) {
     const newPage = pageNumber + offset;
     setPageNumber(newPage);
     if (newPage === numPages) setReadyToConfirm(true);
@@ -64,7 +71,7 @@ function ForcedPreview(props) {
 
   function lastPage() {
     setReadyToConfirm(true);
-    setPageNumber(numPages);
+    if (numPages) setPageNumber(numPages);
   }
 
   let rejectButtonLabel = (
@@ -138,25 +145,17 @@ function ForcedPreview(props) {
         <Document
           file={docFile}
           onLoadSuccess={onDocumentLoadSuccess}
-          onPassword={(c) => {
+          onPassword={() => {
             throw new Error("Never password");
           }}
           options={documentOptions}
         >
-          {(width < 550 && (
-            <Page
-              pageNumber={pageNumber}
-              width={width - 20}
-              renderInteractiveForms={false}
-              renderAnnotationLayer={true}
-            />
-          )) || (
-            <Page
-              pageNumber={pageNumber}
-              renderInteractiveForms={false}
-              renderAnnotationLayer={true}
-            />
-          )}
+          <Page
+            pageNumber={pageNumber}
+            width={width < 550 ? width - 20 : undefined}
+            renderForms={false}
+            renderAnnotationLayer={true}
+          />
         </Document>
       </Modal.Body>
 
@@ -199,7 +198,7 @@ function ForcedPreview(props) {
             <Button
               disabled={!readyToConfirm}
               onClick={props.handleConfirm(props.doc)}
-              style={(!readyToConfirm && { pointerEvents: "none" }) || {}}
+              style={readyToConfirm ? {} : { pointerEvents: "none" }}
               variant="primary"
               size="lg"
               id={"preview-button-confirm-" + props.index}
@@ -212,16 +211,5 @@ function ForcedPreview(props) {
     </Modal>
   );
 }
-
-ForcedPreview.propTypes = {
-  /**
-   * The document to preview.
-   */
-  handleClose: PropTypes.func,
-  handleConfirm: PropTypes.func,
-  handleUnConfirm: PropTypes.func,
-  doc: PropTypes.object,
-  index: PropTypes.number,
-};
 
 export default ForcedPreview;

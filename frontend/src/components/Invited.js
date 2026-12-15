@@ -195,7 +195,7 @@ function Invited() {
               />
             )}
             {doc.state === "unconfirmed" && doc.type.endsWith("/pdf") && (
-              <ForcedPreviewContainer
+              <ForcedPreview
                 doc={doc}
                 index={Number(index)}
                 handleClose={handleCloseForcedPreview}
