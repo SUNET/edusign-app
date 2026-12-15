@@ -5,7 +5,7 @@ import ForcedXMLPreviewContainer from "containers/ForcedXMLPreview";
 import DocPreview from "components/DocPreview";
 import XMLPreviewContainer from "containers/XMLPreview";
 import InviteFormContainer from "containers/InviteForm";
-import OwnedContainer from "containers/Owned";
+import Owned from "components/Owned";
 import Invited from "components/Invited";
 import ConfirmDialog from "components/ConfirmDialog";
 import DocumentLocal from "components/DocumentLocal";
@@ -284,7 +284,7 @@ function DocManager(props: Readonly<DocManagerProps>) {
                   key="owned-multisign-lead-text"
                 />
               </p>
-              <OwnedContainer />
+              <Owned />
             </fieldset>
           )}
         </>
