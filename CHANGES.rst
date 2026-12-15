@@ -9,6 +9,13 @@ In version 1.6.2
 * Admin views reachable through Shibboleth, restricted to the eppn's in the new ADMIN_WHITELIST
 * Admin dashboard with document metrics, documents created per day, and payable eID signatures
 * Per-institution eID signature quotas in EID_WHITELIST (renamed from BANKID_WHITELIST, old name still read)
+* eID allowed per invitee in the invitation form, instead of per document
+* Monthly eID usage report from the admin dashboard, downloadable or stored in a Nextcloud folder or file drop share
+* The migration view also moves document contents from the local filesystem to S3
+* Restrict eID invitations to some users of a whitelisted institution by eduPersonScopedAffiliation (new EID_AFFILIATIONS), enforced on create and edit
+* Invitation create and edit errors show the backend's message in the frontend
+* Admin-edited markdown banner on the anonymous home pages, per language, in a new Settings table (metadata db version 13)
+* LOG_LEVEL and LOG_INSTANCE variables for the webapp's log level and log file names
 * Remove PDF contents from logs
 * Harden access to views keyed by uuid
 * Fix SSN field in invite forms and check of user SSN
