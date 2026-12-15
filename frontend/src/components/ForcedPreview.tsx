@@ -9,6 +9,7 @@ import { docToFile } from "components/utils";
 import "styles/DocPreview.scss";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import { useAppSelector } from "init-app/hooks";
+import { EduSignDocument } from "./DocManager";
 
 // TODO: Temporary workaround. components/Button is still JS, so TS cannot
 // infer its props. Remove this cast once Button is converted to TypeScript.
@@ -21,11 +22,14 @@ const documentOptions = {
 };
 
 interface ForcedPreviewProps {
-  doc: any;
+  doc: EduSignDocument;
   index: number;
   handleClose: (docName: string) => () => void;
-  handleConfirm: (doc: any) => () => void;
-  handleUnConfirm: (args: { doc: any; intl: IntlShape }) => () => void;
+  handleConfirm: (doc: EduSignDocument) => () => void;
+  handleUnConfirm: (args: {
+    doc: EduSignDocument;
+    intl: IntlShape;
+  }) => () => void;
 }
 
 /**

@@ -166,7 +166,7 @@ function Invited() {
       {invited.map((doc, index) => {
         const Preview =
           doc.type === "application/pdf" ? DocPreview : XMLPreviewContainer;
-        const ForcedPreview =
+        const ForcedPreviewComponent =
           doc.type === "application/pdf"
             ? ForcedPreview
             : ForcedXMLPreviewContainer;
@@ -195,7 +195,7 @@ function Invited() {
               />
             )}
             {doc.state === "unconfirmed" && doc.type.endsWith("/pdf") && (
-              <ForcedPreview
+              <ForcedPreviewComponent
                 doc={doc}
                 index={Number(index)}
                 handleClose={handleCloseForcedPreview}
