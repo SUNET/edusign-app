@@ -46,26 +46,21 @@ export const validateEmail = (props, allValues, idx, status) => {
   };
 };
 
-export const validateName = (props, index) => {
-  const _validateName = (value) => {
-    let error;
-    const displayNameRegex = /^(?:[^"\\]|\\["\\])*$/;
+export const validateName = () => (value) => {
+  let error;
+  const displayNameRegex = /^(?:[^"\\]|\\["\\])*$/;
 
-    if (!value) {
-      error = (
-        <FormattedMessage defaultMessage="Required" key="required-field" />
-      );
-    } else if (!displayNameRegex.test(value)) {
-      error = (
-        <FormattedMessage
-          defaultMessage="Display name includes ilegal characters."
-          key="dn-ilegal-chars"
-        />
-      );
-    }
-    return error;
-  };
-  return _validateName;
+  if (!value) {
+    error = <FormattedMessage defaultMessage="Required" key="required-field" />;
+  } else if (!displayNameRegex.test(value)) {
+    error = (
+      <FormattedMessage
+        defaultMessage="Display name includes ilegal characters."
+        key="dn-ilegal-chars"
+      />
+    );
+  }
+  return error;
 };
 
 export const validateLang = (value) => {
