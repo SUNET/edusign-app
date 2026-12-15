@@ -45,6 +45,8 @@ from typing import Any, Dict, List, Tuple, Union
 
 import requests
 import yaml
+from urllib.parse import urlsplit
+
 from flask import Blueprint, abort, current_app, make_response, redirect, render_template, request, session, url_for
 from flask_babel import force_locale, get_locale, gettext
 from werkzeug.wrappers.response import Response
@@ -365,8 +367,65 @@ def dashboard():
         'report_default_month': prev_month_start.month,
         'migration_available': _migration_available(),
         'nextcloud': bool(current_app.config['NEXTCLOUD_URL']),
+        'banners': _home_banners(),
     }
     return make_response(render_template('admin-dashboard.jinja2', **context))
+
+
+def _home_banners() -> List[Dict[str, str]]:
+    """
+    The home page banner per supported language, for the dashboard form:
+    the raw markdown to edit and its rendering, as the home page shows it.
+    """
+    banners = []
+    for code, language in current_app.config['SUPPORTED_LANGUAGES'].items():
+        name = f'home-banner-{code}'
+        setting = current_app.extensions['doc_store'].get_setting(name)
+        banners.append(
+            {
+                'code': code,
+                'language': language,
+                'name': name,
+                'value': setting['value'] if setting else '',
+                'rendered': get_db_setting(name) or '',
+            }
+        )
+    return banners
+
+
+def _same_origin() -> bool:
+    """
+    Whether a request comes from a page of this site: its Origin, or failing
+    that its Referer, names the host the request was made to. The admin views
+    have no session, so this stands in for a CSRF token on the forms that
+    change state; the check is that of `csrf_check_headers` for the JSON API,
+    without its requirement of an XHR header.
+    """
+    origin = request.headers.get('Origin') or request.headers.get('Referer')
+    if not origin:
+        return False
+    target = request.headers.get('X-Forwarded-Host') or request.host
+    return urlsplit(origin.split()[0]).hostname == target.split(':')[0]
+
+
+@admin_edusign_views.route('/settings', methods=['POST'])
+def settings():
+    """
+    Store the settings edited in the dashboard form: the home page banner
+    per supported language, fields `home-banner-<lang>`, as markdown. An
+    empty text removes the banner. Fields of other names are ignored.
+
+    :return: a redirect to the dashboard; 403 for a cross-site request
+    """
+    if not _same_origin():
+        current_app.logger.error("Rejected a settings form not posted from this site")
+        abort(403)
+    for code in current_app.config['SUPPORTED_LANGUAGES']:
+        name = f'home-banner-{code}'
+        if name in request.form:
+            text = request.form[name].replace('\r\n', '\n').strip()
+            current_app.extensions['doc_store'].set_setting(name, text, 'markdown')
+    return redirect(url_for('edusign_admin.dashboard'))
 
 
 def _eid_usage_report(year, month):

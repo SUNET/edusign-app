@@ -262,6 +262,56 @@ def test_admin_dashboard_empty(client):
     assert b'over-quota' not in response.data
 
 
+def test_admin_dashboard_banner_form(client):
+    # one textarea per supported language, empty without stored banners, no preview
+    terse = _terse(client.get('/admin/dashboard').data)
+    assert b'id="home-banner-form"' in terse
+    assert b'<textarea id="home-banner-en" name="home-banner-en" rows="4" cols="80"></textarea>' in terse
+    assert b'<textarea id="home-banner-sv" name="home-banner-sv" rows="4" cols="80"></textarea>' in terse
+    assert b'-preview"' not in terse
+
+    _set_banner(client, 'en', 'Maintenance **tonight**')
+    terse = _terse(client.get('/admin/dashboard').data)
+    assert b'rows="4" cols="80">Maintenance **tonight**</textarea>' in terse
+    assert b'id="home-banner-en-preview"><p>Maintenance <strong>tonight</strong></p>' in terse
+    assert b'id="home-banner-sv-preview"' not in terse
+
+
+def _post_settings(client, data, **headers):
+    return client.post('/admin/settings', data=data, headers=headers)
+
+
+def test_admin_settings_saves_banners(client):
+    # a form posted from this site: stored, an empty field clears, redirect to the dashboard
+    _set_banner(client, 'sv', 'old')
+    response = _post_settings(
+        client,
+        {'home-banner-en': 'Maintenance\r\n\r\n**tonight**\r\n', 'home-banner-sv': '', 'other': 'x'},
+        Referer='http://test.localhost/admin/dashboard',
+    )
+    assert response.status == '302 FOUND'
+    assert response.headers['Location'].endswith('/admin/dashboard')
+    with client.application.app_context():
+        store = client.application.extensions['doc_store']
+        assert store.get_setting('home-banner-en') == {'name': 'home-banner-en', 'value': 'Maintenance\n\n**tonight**', 'type': 'markdown'}
+        assert store.get_setting('home-banner-sv')['value'] == ''
+        assert store.get_setting('other') is None
+    assert b'<p>Maintenance</p>\n\n<p><strong>tonight</strong></p>' in client.get('/').data
+
+    # the Origin header is enough, with a port
+    response = _post_settings(client, {'home-banner-en': 'Back'}, Origin='http://test.localhost:8080')
+    assert response.status == '302 FOUND'
+
+
+def test_admin_settings_rejects_cross_site(client):
+    # a form posted from another site, or with no origin at all: 403, nothing stored
+    for headers in ({'Origin': 'https://evil.example'}, {'Referer': 'https://evil.example/x'}, {}):
+        response = _post_settings(client, {'home-banner-en': 'Pwned'}, **headers)
+        assert response.status == '403 FORBIDDEN'
+    with client.application.app_context():
+        assert client.application.extensions['doc_store'].get_setting('home-banner-en') is None
+
+
 def test_admin_dashboard_whitelists(client):
     # the configured whitelists: SCOPE_WHITELIST as one scope per row, and
     # EID_WHITELIST with customer id and agreement, sorted by scope; an

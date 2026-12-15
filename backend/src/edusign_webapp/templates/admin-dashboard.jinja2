@@ -67,6 +67,26 @@
             {% endfor %}
           </table>
 
+          <h2>{{ gettext("Home page banner") }}</h2>
+          <p>{{ gettext("Markdown shown as a banner on the home page, per language, e.g. to announce an interruption. Leave empty for no banner.") }}</p>
+          <form method="post" action="{{ url_for('edusign_admin.settings') }}" id="home-banner-form">
+            {% for banner in banners %}
+            <p>
+              <label for="{{ banner.name }}">{{ banner.language }}</label><br/>
+              <textarea id="{{ banner.name }}" name="{{ banner.name }}" rows="4" cols="80">{{ banner.value }}</textarea>
+            </p>
+            {% if banner.rendered %}
+            <div class="home-banner-preview" id="{{ banner.name }}-preview">{{ banner.rendered | safe }}</div>
+            {% endif %}
+            {% endfor %}
+            <p><button type="submit">{{ gettext("Save banners") }}</button></p>
+          </form>
+          <style>
+            .home-banner-preview { max-width: 40em; margin: 0 auto 1em; padding: 0.5em 1em; border: 1px solid #e0c060; border-radius: 4px; background-color: #fff8e0; text-align: left; }
+            .home-banner-preview > :first-child { margin-top: 0; }
+            .home-banner-preview > :last-child { margin-bottom: 0; }
+          </style>
+
           {% macro usage_table(table_id, rows) %}
           {% if rows %}
           <table id="{{ table_id }}" class="id-service-usage">
