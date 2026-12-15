@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from "react";
 import PropTypes from "prop-types";
-import { FormattedMessage } from "react-intl";
-import { injectIntl } from "init-app/intl";
+import { FormattedMessage, useIntl } from "react-intl";
 import BButton from "react-bootstrap/Button";
 import Button from "components/Button";
 import Modal from "react-bootstrap/Modal";
@@ -13,6 +12,7 @@ import { docToFile } from "components/utils";
 
 import "styles/DocPreview.scss";
 import "react-pdf/dist/Page/AnnotationLayer.css";
+import { useAppSelector } from "init-app/hooks";
 
 const documentOptions = {
   cMapUrl: "/js/cmaps/",
@@ -26,10 +26,18 @@ const documentOptions = {
  */
 function ForcedPreview(props) {
   const docFile = useMemo(() => docToFile(props.doc), [props.doc]);
-
   const [numPages, setNumPages] = useState(null);
   const [pageNumber, setPageNumber] = useState(1);
   const [readyToConfirm, setReadyToConfirm] = useState(false);
+  const width = useAppSelector(() => state.main.width);
+  const using_bankid = useAppSelector(
+    () => state.main.signer_attributes.using_bankid,
+  );
+  const using_freja = useAppSelector(
+    () => state.main.signer_attributes.using_freja,
+  );
+
+  const intl = useIntl();
 
   function onDocumentLoadSuccess({ numPages }) {
     if (numPages === 1) setReadyToConfirm(true);
@@ -85,7 +93,7 @@ function ForcedPreview(props) {
       />
     );
   }
-  if (props.using_bankid || props.using_freja) {
+  if (using_bankid || using_freja) {
     rejectButtonLabel = (
       <FormattedMessage
         defaultMessage="Decline"
@@ -135,10 +143,10 @@ function ForcedPreview(props) {
           }}
           options={documentOptions}
         >
-          {(props.width < 550 && (
+          {(width < 550 && (
             <Page
               pageNumber={pageNumber}
-              width={props.width - 20}
+              width={width - 20}
               renderInteractiveForms={false}
               renderAnnotationLayer={true}
             />
@@ -175,7 +183,7 @@ function ForcedPreview(props) {
             disabling={true}
             onClick={props.handleUnConfirm({
               doc: props.doc,
-              intl: props.intl,
+              intl: intl,
             })}
             id={"preview-button-dissaprove-" + props.index}
           >
@@ -216,4 +224,4 @@ ForcedPreview.propTypes = {
   index: PropTypes.number,
 };
 
-export default injectIntl(ForcedPreview);
+export default ForcedPreview;

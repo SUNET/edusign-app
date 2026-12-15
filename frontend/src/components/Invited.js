@@ -1,5 +1,5 @@
 import React from "react";
-import ForcedPreviewContainer from "containers/ForcedPreview";
+import ForcedPreview from "components/ForcedPreview";
 import ForcedXMLPreviewContainer from "containers/ForcedXMLPreview";
 import XMLPreviewContainer from "containers/XMLPreview";
 import DocumentInvited from "components/DocumentInvited";
@@ -168,7 +168,7 @@ function Invited() {
           doc.type === "application/pdf" ? DocPreview : XMLPreviewContainer;
         const ForcedPreview =
           doc.type === "application/pdf"
-            ? ForcedPreviewContainer
+            ? ForcedPreview
             : ForcedXMLPreviewContainer;
         return (
           <React.Fragment key={doc.name}>
