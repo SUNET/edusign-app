@@ -1,6 +1,6 @@
 import React from "react";
 import DocPreview from "components/DocPreview";
-import XMLPreviewContainer from "containers/XMLPreview";
+import XMLPreview from "components/XMLPreview";
 import ReInviteFormContainer from "containers/ReInviteForm";
 import ConfirmDialog from "components/ConfirmDialog";
 import DocumentOwned from "components/DocumentOwned";
@@ -113,7 +113,7 @@ function Owned() {
     <>
       {owned.map((doc, index) => {
         const Preview =
-          doc.type === "application/pdf" ? DocPreview : XMLPreviewContainer;
+          doc.type === "application/pdf" ? DocPreview : XMLPreview;
         return (
           <React.Fragment key={doc.name}>
             <DocumentOwned
