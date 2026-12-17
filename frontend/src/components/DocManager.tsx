@@ -469,7 +469,6 @@ function DocManager(props: Readonly<DocManagerProps>) {
                         <XMLPreview
                           doc={doc}
                           handleClose={props.handleClosePreview}
-                          index={Number(index)}
                         />
                       )}
                     {["loaded", "selected", "signed"].includes(doc.state) && (
