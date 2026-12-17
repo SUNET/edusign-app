@@ -3,7 +3,7 @@ import { FormattedMessage, useIntl, IntlShape } from "react-intl";
 import ForcedPreviewContainer from "containers/ForcedPreview";
 import ForcedXMLPreviewContainer from "containers/ForcedXMLPreview";
 import DocPreview from "components/DocPreview";
-import XMLPreviewContainer from "containers/XMLPreview";
+import XMLPreview from "components/XMLPreview";
 import InviteFormContainer from "containers/InviteForm";
 import Owned from "components/Owned";
 import Invited from "components/Invited";
@@ -466,10 +466,9 @@ function DocManager(props: Readonly<DocManagerProps>) {
                       "signed",
                     ].includes(doc.state) &&
                       doc.type.endsWith("/xml") && (
-                        <XMLPreviewContainer
+                        <XMLPreview
                           doc={doc}
                           handleClose={props.handleClosePreview}
-                          index={Number(index)}
                         />
                       )}
                     {["loaded", "selected", "signed"].includes(doc.state) && (

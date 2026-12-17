@@ -1,17 +1,24 @@
-import React, { useState } from "react";
-import PropTypes from "prop-types";
+import React from "react";
 import { FormattedMessage } from "react-intl";
 import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
-
 import "styles/XMLPreview.scss";
 import "react-pdf/dist/Page/AnnotationLayer.css";
+
+interface XMLPreviewProps {
+  doc: {
+    name: string;
+    show: boolean;
+    pprinted: string;
+  };
+  handleClose: (name: string) => () => void;
+}
 
 /**
  * @desc To show a modal dialog with an XML document.
  * @component
  */
-function XMLPreview(props) {
+function XMLPreview(props: Readonly<XMLPreviewProps>) {
   return (
     <Modal
       show={props.doc.show}
@@ -41,15 +48,5 @@ function XMLPreview(props) {
     </Modal>
   );
 }
-
-XMLPreview.propTypes = {
-  /**
-   * The document to preview.
-   */
-  handleClose: PropTypes.func,
-  doc: PropTypes.object,
-  docFile: PropTypes.object,
-  index: PropTypes.number,
-};
 
 export default XMLPreview;
