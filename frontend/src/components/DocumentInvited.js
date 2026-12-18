@@ -1,5 +1,5 @@
 import React from "react";
-import { FormattedMessage } from "react-intl";
+import { FormattedMessage, useIntl } from "react-intl";
 import ESPopover from "components/Popover";
 import ESDropdown from "components/Dropdown";
 import * as menu from "components/dropdownItems";
@@ -14,7 +14,9 @@ import { preparePrevSigs } from "components/utils";
  *
  * @component
  */
-function DocumentInvited(props) {
+function DocumentInvited(rawProps) {
+  const intl = useIntl();
+  const props = { ...rawProps, intl };
   const getHelp = useDocHelp();
   const doc = props.doc;
 
