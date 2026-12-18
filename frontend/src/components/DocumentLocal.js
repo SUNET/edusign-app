@@ -1,5 +1,5 @@
 import React from "react";
-import { FormattedMessage } from "react-intl";
+import { FormattedMessage, useIntl } from "react-intl";
 import ESPopover from "components/Popover";
 import ESDropdown from "components/Dropdown";
 import * as menu from "components/dropdownItems";
@@ -26,7 +26,8 @@ import DocumentRow from "components/DocumentRow";
  * @component
  */
 function DocumentLocal(ownProps) {
-  const props = { ...ownProps };
+  const intl = useIntl();
+  const props = { ...ownProps, intl };
   const signer = useAppSelector((state) => state.main.signer_attributes);
   const getHelp = useDocHelp();
   const doc = props.doc;
