@@ -37,8 +37,4 @@ Tooltip.propTypes = {
   inModal: PropTypes.bool,
 };
 
-Tooltip.defaultProps = {
-  inModal: false,
-};
-
 export default Tooltip;

@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import React from "react";
 import PropTypes from "prop-types";
 import BOverlayTrigger from "react-bootstrap/OverlayTrigger";
 import BPopover from "react-bootstrap/Popover";
@@ -39,10 +39,6 @@ Popover.propTypes = {
   title: PropTypes.string,
   body: PropTypes.string,
   inModal: PropTypes.bool,
-};
-
-Popover.defaultProps = {
-  inModal: false,
 };
 
 export default Popover;
