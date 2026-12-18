@@ -20,7 +20,7 @@ type TooltipProps = Omit<
  * to be able to disable all overlays at once
  * @component
  */
-function Tooltip({
+function ESTooltip({
   tooltip,
   helpId,
   inModal = false,
@@ -48,4 +48,4 @@ function Tooltip({
   );
 }
 
-export default Tooltip;
+export default ESTooltip;
