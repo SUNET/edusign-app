@@ -8,7 +8,7 @@ import { Formik, Form, Field, ErrorMessage, FieldArray } from "formik";
 import { FormattedMessage } from "react-intl";
 import { injectIntl } from "init-app/intl";
 import Cookies from "js-cookie";
-import { ESTooltip } from "containers/Overlay";
+import ESTooltip from "components/Tooltip";
 import { InviteesWidget, optionalField } from "components/InviteesWidget";
 import { sendsignedControl, skipFinalControl } from "components/widgets";
 import {

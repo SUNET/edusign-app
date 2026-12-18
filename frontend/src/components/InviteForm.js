@@ -9,7 +9,7 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import { FormattedMessage } from "react-intl";
 import { injectIntl } from "init-app/intl";
 import Cookies from "js-cookie";
-import { ESTooltip } from "containers/Overlay";
+import ESTooltip from "components/Tooltip";
 import {
   InviteesWidget,
   requiredField,

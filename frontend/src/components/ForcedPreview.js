@@ -6,7 +6,7 @@ import BButton from "react-bootstrap/Button";
 import Button from "components/Button";
 import Modal from "react-bootstrap/Modal";
 import { Document, Page } from "react-pdf";
-import { ESTooltip } from "containers/Overlay";
+import ESTooltip from "components/Tooltip";
 
 import Pagination from "components/Pagination";
 import { docToFile } from "components/utils";

@@ -2,7 +2,7 @@ import React from "react";
 import PropTypes from "prop-types";
 import { FormattedMessage } from "react-intl";
 import { injectIntl } from "init-app/intl";
-import { ESPopover } from "containers/Overlay";
+import ESPopover from "components/Popover";
 import ESDropdown from "components/Dropdown";
 import * as menu from "components/dropdownItems";
 import * as widgets from "components/widgets";

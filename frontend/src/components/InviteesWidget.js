@@ -8,7 +8,7 @@ import { Field, ErrorMessage, FieldArray, useFormikContext } from "formik";
 import { FormattedMessage } from "react-intl";
 import Cookies from "js-cookie";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
-import { ESTooltip } from "containers/Overlay";
+import ESTooltip from "components/Tooltip";
 import { getOrdinal } from "components/utils";
 import {
   validateEmail,

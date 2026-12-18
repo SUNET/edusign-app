@@ -5,7 +5,7 @@ import Button from "components/Button";
 import BForm from "react-bootstrap/Form";
 import { Formik, Form, Field } from "formik";
 import { FormattedMessage, useIntl } from "react-intl";
-import { ESTooltip } from "containers/Overlay";
+import ESTooltip from "components/Tooltip";
 
 import "styles/ReInviteForm.scss";
 import { resendInvitations } from "slices/Invitations";
