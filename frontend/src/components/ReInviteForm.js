@@ -11,6 +11,7 @@ import "styles/ReInviteForm.scss";
 import { resendInvitations } from "slices/Invitations";
 import { unsetSpinning } from "slices/Button";
 import { hideResend } from "slices/Modals";
+import { useAppSelector } from "init-app/hooks";
 
 const initialValues = (docId) => ({
   invitationText: "",
@@ -18,8 +19,9 @@ const initialValues = (docId) => ({
 });
 
 function ReInviteForm(props) {
+  const modals = useAppSelector((state) => state.modals);
   let show = false;
-  if (state.modals.show_resend && state.modals.resend_id === props.doc.key) {
+  if (modals.show_resend && modals.resend_id === props.doc.key) {
     show = true;
   }
 
