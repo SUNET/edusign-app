@@ -23,7 +23,7 @@ type PopoverProps = Omit<
  * to be able to disable all overlays at once
  * @component
  */
-function Popover({
+function ESPopover({
   title,
   body,
   helpId,
@@ -53,4 +53,4 @@ function Popover({
   );
 }
 
-export default Popover;
+export default ESPopover;
