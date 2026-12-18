@@ -1,15 +1,32 @@
 import React from "react";
-import PropTypes from "prop-types";
-import BOverlayTrigger from "react-bootstrap/OverlayTrigger";
+import BOverlayTrigger, {
+  OverlayTriggerProps,
+} from "react-bootstrap/OverlayTrigger";
 import BTooltip from "react-bootstrap/Tooltip";
 import { useOverlayHelp } from "hooks/useOverlayHelp";
+
+type TooltipProps = Omit<
+  OverlayTriggerProps,
+  "overlay" | "children" | "show" | "onToggle" | "trigger" | "delay"
+> & {
+  helpId: string;
+  tooltip: React.ReactNode;
+  inModal?: boolean;
+  children: React.ReactElement;
+};
 
 /**
  * @desc Overlay trigger with tooltip
  * to be able to disable all overlays at once
  * @component
  */
-function Tooltip({ tooltip, helpId, inModal = false, children, ...rest }) {
+function Tooltip({
+  tooltip,
+  helpId,
+  inModal = false,
+  children,
+  ...rest
+}: TooltipProps) {
   const klass = inModal ? "on-modal" : "";
   const { showHelp, handleToggleOverlay } = useOverlayHelp(helpId);
   return (
@@ -30,11 +47,5 @@ function Tooltip({ tooltip, helpId, inModal = false, children, ...rest }) {
     </BOverlayTrigger>
   );
 }
-
-Tooltip.propTypes = {
-  showHelp: PropTypes.bool,
-  tooltip: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
-  inModal: PropTypes.bool,
-};
 
 export default Tooltip;
