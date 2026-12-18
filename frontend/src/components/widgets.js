@@ -1,6 +1,6 @@
 import React from "react";
 import { FormattedMessage, useIntl } from "react-intl";
-import { ESTooltip } from "containers/Overlay";
+import ESTooltip from "components/Tooltip";
 import BForm from "react-bootstrap/Form";
 import { Field } from "formik";
 import Button from "components/Button";

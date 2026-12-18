@@ -4,7 +4,7 @@ import ESButton from "components/Button";
 import BForm from "react-bootstrap/Form";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import { FormattedMessage, useIntl } from "react-intl";
-import { ESTooltip } from "containers/Overlay";
+import ESTooltip from "components/Tooltip";
 import { validateName } from "components/validation";
 import "styles/DelegateForm.scss";
 import { useAppDispatch, useAppSelector } from "init-app/hooks";
