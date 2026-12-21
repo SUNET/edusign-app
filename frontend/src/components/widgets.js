@@ -1,6 +1,6 @@
 import React from "react";
 import { FormattedMessage, useIntl } from "react-intl";
-import { ESTooltip } from "containers/Overlay";
+import ESTooltip from "components/Tooltip";
 import BForm from "react-bootstrap/Form";
 import { Field } from "formik";
 import Button from "components/Button";
@@ -12,9 +12,6 @@ import {
   faTrashCan,
   faDownload,
   faFileSignature,
-  faFile,
-  faTrashAlt,
-  faTrash,
 } from "@fortawesome/free-solid-svg-icons";
 import { faFileAlt } from "@fortawesome/free-regular-svg-icons";
 
@@ -61,7 +58,6 @@ export const InfoLine = ({ doc }) => {
   if (doc.loa !== undefined) {
     const loa = doc.loa.split(",");
     const loaName = loa[1];
-    const loaValue = loa[0];
     requiredLoa = (
       <div className="info-row">
         <span className="label">

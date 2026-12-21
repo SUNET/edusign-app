@@ -5,7 +5,7 @@ import { injectIntl } from "init-app/intl";
 import BButton from "react-bootstrap/Button";
 import Button from "components/Button";
 import Modal from "react-bootstrap/Modal";
-import { ESTooltip } from "containers/Overlay";
+import ESTooltip from "components/Tooltip";
 
 import "styles/XMLPreview.scss";
 import "react-pdf/dist/Page/AnnotationLayer.css";

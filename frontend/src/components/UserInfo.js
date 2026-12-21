@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import Modal from "react-bootstrap/Modal";
 import Button from "components/Button";
 import { FormattedMessage } from "react-intl";
-import { ESTooltip } from "containers/Overlay";
+import ESTooltip from "components/Tooltip";
 import "styles/UserInfo.scss";
 import { useAppDispatch, useAppSelector } from "init-app/hooks";
 import { unsetSpinning } from "slices/Button";

@@ -1,7 +1,7 @@
 import React from "react";
 import DocPreview from "components/DocPreview";
 import XMLPreview from "components/XMLPreview";
-import ReInviteFormContainer from "containers/ReInviteForm";
+import ReInviteForm from "components/ReInviteForm";
 import ConfirmDialog from "components/ConfirmDialog";
 import DocumentOwned from "components/DocumentOwned";
 import "styles/Invitation.scss";
@@ -136,7 +136,7 @@ function Owned() {
                 index={Number(index)}
               />
             )}
-            {doc.state === "incomplete" && <ReInviteFormContainer doc={doc} />}
+            {doc.state === "incomplete" && <ReInviteForm doc={doc} />}
             <ConfirmDialog
               confirmId={"confirm-remove-" + doc.name}
               title={intl.formatMessage({
