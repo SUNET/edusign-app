@@ -15,7 +15,7 @@ import { useSelector } from "react-redux";
 import { useAppDispatch } from "init-app/hooks";
 
 const initialValues = (docId) => ({
-  invitationText: "",
+  "re-invitationText": "",
   documentId: docId,
 });
 
