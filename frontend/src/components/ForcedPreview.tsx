@@ -9,6 +9,7 @@ import { docToFile } from "components/utils";
 import "styles/DocPreview.scss";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import { useAppSelector } from "init-app/hooks";
+import type { EduSignDocument } from "components/DocManager";
 
 const Button = ESButton as React.ComponentType<any>;
 
@@ -19,11 +20,11 @@ const documentOptions = {
 };
 
 interface ForcedPreviewProps {
-  doc: any;
+  doc: EduSignDocument;
   index: number;
   handleClose: (name: string) => () => void;
-  handleConfirm: (doc: any) => () => void;
-  handleUnConfirm: (params: { doc: any; intl: any }) => () => void;
+  handleConfirm: (doc: EduSignDocument) => () => void;
+  handleUnConfirm: (params: { doc: EduSignDocument; intl: any }) => () => void;
 }
 
 /**
