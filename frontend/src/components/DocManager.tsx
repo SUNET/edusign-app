@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { FormattedMessage, useIntl, IntlShape } from "react-intl";
-import ForcedPreviewContainer from "containers/ForcedPreview";
+import ForcedPreview from "components/ForcedPreview";
 import ForcedXMLPreviewContainer from "containers/ForcedXMLPreview";
 import DocPreview from "components/DocPreview";
 import XMLPreview from "components/XMLPreview";
@@ -428,7 +428,7 @@ function DocManager(props: Readonly<DocManagerProps>) {
                     {docRepr}
                     {doc.state === "unconfirmed" &&
                       doc.type.endsWith("/pdf") && (
-                        <ForcedPreviewContainer
+                        <ForcedPreview
                           doc={doc}
                           index={Number(index)}
                           handleClose={props.handleCloseForcedPreview}
