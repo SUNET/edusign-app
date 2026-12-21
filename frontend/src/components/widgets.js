@@ -12,9 +12,6 @@ import {
   faTrashCan,
   faDownload,
   faFileSignature,
-  faFile,
-  faTrashAlt,
-  faTrash,
 } from "@fortawesome/free-solid-svg-icons";
 import { faFileAlt } from "@fortawesome/free-regular-svg-icons";
 
@@ -61,7 +58,6 @@ export const InfoLine = ({ doc }) => {
   if (doc.loa !== undefined) {
     const loa = doc.loa.split(",");
     const loaName = loa[1];
-    const loaValue = loa[0];
     requiredLoa = (
       <div className="info-row">
         <span className="label">
