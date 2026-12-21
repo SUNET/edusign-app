@@ -4,121 +4,139 @@ import Modal from "react-bootstrap/Modal";
 import Button from "components/Button";
 import BForm from "react-bootstrap/Form";
 import { Formik, Form, Field } from "formik";
-import { FormattedMessage } from "react-intl";
-import { injectIntl } from "init-app/intl";
+import { FormattedMessage, useIntl } from "react-intl";
 import { ESTooltip } from "containers/Overlay";
-
 import "styles/ReInviteForm.scss";
+import { resendInvitations } from "slices/Invitations";
+import { unsetSpinning } from "slices/Button";
+import { hideResend } from "slices/Modals";
+import { useAppSelector } from "init-app/hooks";
 
 const initialValues = (docId) => ({
   invitationText: "",
   documentId: docId,
 });
 
-class ReInviteForm extends React.Component {
-  render() {
-    return (
-      <Formik
-        initialValues={initialValues(this.props.doc.key)}
-        enableReinitialize={true}
-        onSubmit={async (values) => {
-          await this.props.handleSubmit(values, this.props);
-          this.props.handleClose();
-        }}
-      >
-        {(fprops) => (
-          <Modal show={this.props.show} onHide={this.props.handleClose}>
-            <Form data-testid={"re-invite-form-" + this.props.doc.name}>
-              <Field
-                type="hidden"
-                name="documentId"
-                value={fprops.values.documentId}
-              />
-              <Modal.Header closeButton>
-                <Modal.Title>
-                  <FormattedMessage
-                    defaultMessage={`Send reminders to people pending to sign {docName}`}
-                    key="re-invite-people"
-                    values={{ docName: this.props.doc.name }}
-                  />
-                </Modal.Title>
-              </Modal.Header>
-              <Modal.Body>
-                <div className="re-invitation-text-holder">
-                  <BForm.Group className="re-invitation-text-group form-group">
-                    <BForm.Label
-                      className="re-invitation-text-label"
-                      htmlFor="re-invitation-text-input"
-                    >
-                      <FormattedMessage
-                        defaultMessage="Add a message to send to all invitees pending to sign"
-                        key="re-invitation-text-field"
-                      />
-                    </BForm.Label>
-                    <Field
-                      name="re-invitationText"
-                      data-testid="re-invitation-text-input"
-                      className="re-invitation-text"
-                      as="textarea"
-                    />
-                  </BForm.Group>
-                </div>
-              </Modal.Body>
-              <Modal.Footer>
-                <ESTooltip
-                  helpId={"button-cancel-resend-" + this.props.doc.name}
-                  inModal={true}
-                  tooltip={
-                    <FormattedMessage
-                      defaultMessage="Dismiss invitation form"
-                      key="cancel-invitation-tootip"
-                    />
-                  }
-                >
-                  <Button
-                    variant="outline-secondary"
-                    size="lg"
-                    onClick={this.props.handleClose}
-                    data-testid={"button-cancel-resend-" + this.props.doc.name}
-                  >
-                    <FormattedMessage
-                      defaultMessage="Cancel"
-                      key="cancel-button"
-                    />
-                  </Button>
-                </ESTooltip>
-                <ESTooltip
-                  helpId={"button-resend-" + this.props.doc.name}
-                  inModal={true}
-                  tooltip={
-                    <FormattedMessage
-                      defaultMessage="Resend invitations to sign to invitees pending to sign"
-                      key="resend-invitation-tootip"
-                    />
-                  }
-                >
-                  <Button
-                    variant="primary"
-                    size="lg"
-                    onClick={fprops.submitForm}
-                    id={"button-resend-" + this.props.doc.name}
-                    disabling={true}
-                    disabled={!fprops.isValid}
-                    data-testid={"button-resend-" + this.props.doc.name}
-                  >
-                    <FormattedMessage
-                      defaultMessage="Resend"
-                      key="resend-invite"
-                    />
-                  </Button>
-                </ESTooltip>
-              </Modal.Footer>
-            </Form>
-          </Modal>
-        )}
-      </Formik>
-    );
+function ReInviteForm(props) {
+  let show = false;
+  const modals = useAppSelector((state) => state.modals);
+  if (modals.show_resend && modals.resend_id === props.doc.key) {
+    show = true;
   }
+
+  const intl = useIntl();
+  const handleSubmit = async (values, props) => {
+    await dispatch(resendInvitations({ values, intl }));
+    dispatch(unsetSpinning());
+    dispatch(hideResend());
+  };
+
+  const handleClose = () => {
+    dispatch(unsetSpinning());
+    dispatch(hideResend());
+  };
+
+  return (
+    <Formik
+      initialValues={initialValues(props.doc.key)}
+      enableReinitialize={true}
+      onSubmit={async (values) => {
+        await handleSubmit(values, props);
+        handleClose();
+      }}
+    >
+      {(fprops) => (
+        <Modal show={show} onHide={() => handleClose()}>
+          <Form data-testid={"re-invite-form-" + props.doc.name}>
+            <Field
+              type="hidden"
+              name="documentId"
+              value={fprops.values.documentId}
+            />
+            <Modal.Header closeButton>
+              <Modal.Title>
+                <FormattedMessage
+                  defaultMessage={`Send reminders to people pending to sign {docName}`}
+                  key="re-invite-people"
+                  values={{ docName: props.doc.name }}
+                />
+              </Modal.Title>
+            </Modal.Header>
+            <Modal.Body>
+              <div className="re-invitation-text-holder">
+                <BForm.Group className="re-invitation-text-group form-group">
+                  <BForm.Label
+                    className="re-invitation-text-label"
+                    htmlFor="re-invitation-text-input"
+                  >
+                    <FormattedMessage
+                      defaultMessage="Add a message to send to all invitees pending to sign"
+                      key="re-invitation-text-field"
+                    />
+                  </BForm.Label>
+                  <Field
+                    name="re-invitationText"
+                    data-testid="re-invitation-text-input"
+                    className="re-invitation-text"
+                    as="textarea"
+                  />
+                </BForm.Group>
+              </div>
+            </Modal.Body>
+            <Modal.Footer>
+              <ESTooltip
+                helpId={"button-cancel-resend-" + props.doc.name}
+                inModal={true}
+                tooltip={
+                  <FormattedMessage
+                    defaultMessage="Dismiss invitation form"
+                    key="cancel-invitation-tootip"
+                  />
+                }
+              >
+                <Button
+                  variant="outline-secondary"
+                  size="lg"
+                  onClick={() => handleClose()}
+                  data-testid={"button-cancel-resend-" + props.doc.name}
+                >
+                  <FormattedMessage
+                    defaultMessage="Cancel"
+                    key="cancel-button"
+                  />
+                </Button>
+              </ESTooltip>
+              <ESTooltip
+                helpId={"button-resend-" + props.doc.name}
+                inModal={true}
+                tooltip={
+                  <FormattedMessage
+                    defaultMessage="Resend invitations to sign to invitees pending to sign"
+                    key="resend-invitation-tootip"
+                  />
+                }
+              >
+                <Button
+                  variant="primary"
+                  size="lg"
+                  onClick={fprops.submitForm}
+                  id={"button-resend-" + props.doc.name}
+                  disabling={true}
+                  disabled={!fprops.isValid}
+                  data-testid={"button-resend-" + props.doc.name}
+                >
+                  <FormattedMessage
+                    defaultMessage="Resend"
+                    key="resend-invite"
+                  />
+                </Button>
+              </ESTooltip>
+            </Modal.Footer>
+          </Form>
+        </Modal>
+      )}
+    </Formik>
+  );
 }
 
 ReInviteForm.propTypes = {
@@ -129,4 +147,4 @@ ReInviteForm.propTypes = {
   handleSubmit: PropTypes.func,
 };
 
-export default injectIntl(ReInviteForm);
+export default ReInviteForm;
