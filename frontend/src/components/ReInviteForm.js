@@ -6,11 +6,11 @@ import BForm from "react-bootstrap/Form";
 import { Formik, Form, Field } from "formik";
 import { FormattedMessage, useIntl } from "react-intl";
 import { ESTooltip } from "containers/Overlay";
-
 import "styles/ReInviteForm.scss";
 import { resendInvitations } from "slices/Invitations";
 import { unsetSpinning } from "slices/Button";
 import { hideResend } from "slices/Modals";
+import { useAppSelector } from "init-app/hooks";
 
 const initialValues = (docId) => ({
   invitationText: "",
@@ -19,7 +19,8 @@ const initialValues = (docId) => ({
 
 function ReInviteForm(props) {
   let show = false;
-  if (state.modals.show_resend && state.modals.resend_id === props.doc.key) {
+  const modals = useAppSelector((state) => state.modals);
+  if (modals.show_resend && modals.resend_id === props.doc.key) {
     show = true;
   }
 
