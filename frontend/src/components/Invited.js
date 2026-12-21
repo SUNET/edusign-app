@@ -1,7 +1,7 @@
 import React from "react";
 import ForcedPreviewContainer from "containers/ForcedPreview";
 import ForcedXMLPreviewContainer from "containers/ForcedXMLPreview";
-import XMLPreviewContainer from "containers/XMLPreview";
+import XMLPreview from "components/XMLPreview";
 import DocumentInvited from "components/DocumentInvited";
 import DelegateForm from "components/DelegateForm";
 import FastSignatureContainer from "containers/FastSignature";
@@ -165,7 +165,7 @@ function Invited() {
     <>
       {invited.map((doc, index) => {
         const Preview =
-          doc.type === "application/pdf" ? DocPreview : XMLPreviewContainer;
+          doc.type === "application/pdf" ? DocPreview : XMLPreview;
         const ForcedPreview =
           doc.type === "application/pdf"
             ? ForcedPreviewContainer
