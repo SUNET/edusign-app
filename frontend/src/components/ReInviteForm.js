@@ -12,6 +12,7 @@ import { resendInvitations } from "slices/Invitations";
 import { unsetSpinning } from "slices/Button";
 import { hideResend } from "slices/Modals";
 import { useSelector } from "react-redux";
+import { useAppDispatch } from "init-app/hooks";
 
 const initialValues = (docId) => ({
   invitationText: "",
@@ -20,6 +21,7 @@ const initialValues = (docId) => ({
 
 function ReInviteForm(props) {
   const modals = useSelector((state) => state.modals);
+  const dispatch = useAppDispatch();
   let show = false;
   if (modals.show_resend && modals.resend_id === props.doc.key) {
     show = true;
