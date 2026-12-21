@@ -72,8 +72,7 @@ function _InviteesControl(props) {
   const index = props.index;
   const invitee = props.invitee;
   // the live value of this invitee's eID checkbox decides the SSN field
-  const current =
-    (fprops.values.invitees && fprops.values.invitees[index]) || {};
+  const current = fprops.values.invitees?.[index] ?? {};
   const alloweid = Boolean(props.show_alloweid && current.alloweid);
   const inviteOrdinal = (
     <div className="invite-ordinal">
