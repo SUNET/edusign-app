@@ -1,10 +1,10 @@
 import React from "react";
-import ForcedPreviewContainer from "containers/ForcedPreview";
+import ForcedPreview from "components/ForcedPreview";
 import ForcedXMLPreviewContainer from "containers/ForcedXMLPreview";
 import XMLPreview from "components/XMLPreview";
 import DocumentInvited from "components/DocumentInvited";
 import DelegateForm from "components/DelegateForm";
-import FastSignatureContainer from "containers/FastSignature";
+import FastSignature from "components/FastSignature";
 import { useAppDispatch, useAppSelector } from "init-app/hooks";
 import { useIntl } from "react-intl";
 import { unsetSpinning } from "slices/Button";
@@ -166,9 +166,9 @@ function Invited() {
       {invited.map((doc, index) => {
         const Preview =
           doc.type === "application/pdf" ? DocPreview : XMLPreview;
-        const ForcedPreview =
+        const ForcedPreviewComponent =
           doc.type === "application/pdf"
-            ? ForcedPreviewContainer
+            ? ForcedPreview
             : ForcedXMLPreviewContainer;
         return (
           <React.Fragment key={doc.name}>
@@ -195,7 +195,7 @@ function Invited() {
               />
             )}
             {doc.state === "unconfirmed" && doc.type.endsWith("/pdf") && (
-              <ForcedPreviewContainer
+              <ForcedPreviewComponent
                 doc={doc}
                 index={Number(index)}
                 handleClose={handleCloseForcedPreview}
@@ -204,7 +204,7 @@ function Invited() {
               />
             )}
             {["loaded", "selected"].includes(doc.state) && (
-              <FastSignatureContainer doc={doc} intl={intl} />
+              <FastSignature doc={doc} />
             )}
             {doc.state === "unconfirmed" && doc.type.endsWith("/xml") && (
               <ForcedXMLPreviewContainer

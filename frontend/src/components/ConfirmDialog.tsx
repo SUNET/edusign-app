@@ -8,6 +8,7 @@ import { closeConfirmation } from "slices/ConfirmDialog";
 import { unsetSpinning } from "slices/Button";
 import { unsetActiveId } from "slices/Overlay";
 
+// TODO: Remove this cast once components/Button is converted to TypeScript.
 const Button = ESButton as React.ComponentType<any>;
 
 interface ConfirmDialogProps {
