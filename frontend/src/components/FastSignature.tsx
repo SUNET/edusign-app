@@ -2,7 +2,7 @@ import React from "react";
 import Modal from "react-bootstrap/Modal";
 import ESButton from "components/Button";
 import { FormattedMessage, useIntl } from "react-intl";
-import { ESTooltip } from "containers/Overlay";
+import ESTooltip from "components/Tooltip";
 import { useAppDispatch, useAppSelector } from "init-app/hooks";
 import { disableFastSignature } from "slices/FastSignature";
 import { unsetSpinning } from "slices/Button";
