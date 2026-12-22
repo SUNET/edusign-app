@@ -29,6 +29,7 @@ interface DelegateFormProps {
   };
 }
 
+// TODO: Remove this cast once components/Button is converted to TypeScript.
 const Button = ESButton as React.ComponentType<any>;
 
 const initialValues = (
