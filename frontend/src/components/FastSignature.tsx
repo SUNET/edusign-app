@@ -1,24 +1,35 @@
 import React from "react";
 import Modal from "react-bootstrap/Modal";
-import Button from "components/Button";
+import ESButton from "components/Button";
 import { FormattedMessage, useIntl } from "react-intl";
 import { ESTooltip } from "containers/Overlay";
-import { useAppSelector } from "init-app/hooks";
+import { useAppDispatch, useAppSelector } from "init-app/hooks";
+import { disableFastSignature } from "slices/FastSignature";
+import { unsetSpinning } from "slices/Button";
+import { enablePolling } from "slices/Poll";
+import { unsetActiveId } from "slices/Overlay";
+import { startSigningDoc } from "slices/Documents";
+import { EduSignDocument } from "./DocManager";
 
-function FastSignature(props) {
+// TODO: Remove this cast once components/Button is converted to TypeScript.
+const Button = ESButton as React.ComponentType<any>;
+
+function FastSignature(props: { doc: EduSignDocument }) {
   const show = useAppSelector(
     (state) => state.fast_signature.show === props.doc.key,
   );
+  const dispatch = useAppDispatch();
   const intl = useIntl();
   const handleClose = () => {
     dispatch(disableFastSignature());
     dispatch(unsetSpinning());
     dispatch(enablePolling());
-    dispatch(unsetActiveId());
+    dispatch(unsetActiveId(undefined));
   };
   const handleSign = () => {
     dispatch(disableFastSignature());
-    dispatch(startSigningDoc({ doc: props.doc, intl: intl }));
+    // TODO: Remove this cast once slices/Documents is converted to TypeScript.
+    dispatch((startSigningDoc as any)({ doc: props.doc, intl }));
   };
 
   return (
