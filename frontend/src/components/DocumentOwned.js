@@ -116,7 +116,7 @@ function DocumentOwned(rawProps) {
                 {menu.previewMenuItem(props, doc)}
               </ESDropdown>
               {widgets.multiSignButton(props, doc)}
-              {doc.signed.length > 0 &&
+              {doc.signed?.length > 0 &&
                 widgets.downloadSignedButton(props, doc)}
             </>
           ),
