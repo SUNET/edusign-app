@@ -4,7 +4,7 @@ import ForcedXMLPreviewContainer from "containers/ForcedXMLPreview";
 import XMLPreview from "components/XMLPreview";
 import DocumentInvited from "components/DocumentInvited";
 import DelegateForm from "components/DelegateForm";
-import FastSignatureContainer from "containers/FastSignature";
+import FastSignature from "components/FastSignature";
 import { useAppDispatch, useAppSelector } from "init-app/hooks";
 import { useIntl } from "react-intl";
 import { unsetSpinning } from "slices/Button";
@@ -204,7 +204,7 @@ function Invited() {
               />
             )}
             {["loaded", "selected"].includes(doc.state) && (
-              <FastSignatureContainer doc={doc} intl={intl} />
+              <FastSignature doc={doc} intl={intl} />
             )}
             {doc.state === "unconfirmed" && doc.type.endsWith("/xml") && (
               <ForcedXMLPreviewContainer
