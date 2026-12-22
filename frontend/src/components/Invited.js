@@ -204,7 +204,7 @@ function Invited() {
               />
             )}
             {["loaded", "selected"].includes(doc.state) && (
-              <FastSignature doc={doc} intl={intl} />
+              <FastSignature doc={doc} />
             )}
             {doc.state === "unconfirmed" && doc.type.endsWith("/xml") && (
               <ForcedXMLPreviewContainer
