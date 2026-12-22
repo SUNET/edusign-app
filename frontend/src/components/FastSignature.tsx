@@ -14,7 +14,11 @@ import { EduSignDocument } from "./DocManager";
 // TODO: Remove this cast once components/Button is converted to TypeScript.
 const Button = ESButton as React.ComponentType<any>;
 
-function FastSignature(props: { doc: EduSignDocument }) {
+interface FastSignatureProps {
+  doc: EduSignDocument;
+}
+
+function FastSignature(props: Readonly<FastSignatureProps>) {
   const show = useAppSelector(
     (state) => state.fast_signature.show === props.doc.key,
   );
